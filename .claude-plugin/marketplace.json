@@ -1,0 +1,16 @@
+{
+  "name": "purejsimage-skills",
+  "owner": {
+    "name": "PureJsImage"
+  },
+  "plugins": [
+    {
+      "name": "purejsimage",
+      "source": "./",
+      "description": "Inspect image files, prepare photos for uploads and read scientific samples with PureJsImage in JavaScript."
+    }
+  ],
+  "metadata": {
+    "description": "Image processing workflows for JavaScript and TypeScript projects."
+  }
+}

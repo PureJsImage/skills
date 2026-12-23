@@ -1,0 +1,21 @@
+{
+  "name": "purejsimage",
+  "version": "0.1.0",
+  "description": "Inspect image files, prepare photos for uploads and read scientific samples with PureJsImage in JavaScript.",
+  "author": {
+    "name": "PureJsImage",
+    "url": "https://github.com/PureJsImage"
+  },
+  "homepage": "https://purejsimage.com/",
+  "repository": "https://github.com/PureJsImage/skills",
+  "license": "MIT",
+  "keywords": [
+    "image-processing",
+    "javascript",
+    "typescript",
+    "webp",
+    "scientific-imaging"
+  ],
+  "displayName": "PureJsImage",
+  "logo": ".claude-plugin/icon.png"
+}
