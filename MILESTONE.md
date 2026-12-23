@@ -9,6 +9,7 @@
 - [x] Verify the examples against npm 0.29.0 with real inputs and check preserved originals.
 - [x] Validate the skill, portable manifest, Claude plugin and Cursor metadata.
 - [x] Test local installation, check the exposed skill count and build reproducible archives.
+- [x] Check remote branch installation, rebuild from the GitHub archive and verify Copilot CLI installation and Vally lint.
 
 ## Evidence
 
@@ -23,7 +24,7 @@
 ## Hand off
 
 - [x] Prepare listing copy, icon, screenshots, review steps and submission links.
-- [x] Prepare a separate library documentation change.
+- [x] Open the [library documentation PR](https://github.com/PureJsImage/PureJsImage/pull/120).
 - [ ] Verify the short GitHub install command from the default branch after merge.
 - [ ] Verify in Copilot and Cursor. Record the version and immutable SHA for review.
 - [ ] Maintainer reviews, tags and submits each chosen listing. Track approvals separately.

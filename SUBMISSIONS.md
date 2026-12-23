@@ -60,20 +60,31 @@ Both are 1350 × 900 browser captures of a local documentation build. Label thes
 
 ## Package and verify
 
-From this repo, run the offline check with Python 3.10+ and, when installed, the two external validators.
+From this repo, run the offline check with Python 3.10+ and, when installed, the external validators.
 
 ```sh
 python3 scripts/package.py
 skills-ref validate skills/image-processing-with-purejsimage
 claude plugin validate . --profile directory --strict
+vally lint ./skills --strict
 ```
 
 The script compares metadata, verifies local links and the file list, and prints SHA-256 checksums. It writes two archives in `dist/` with fixed timestamps. The portable archive has root `plugin.json`, the MIT license and the skill. The Claude archive has the Claude manifest, icon, README, license and skill. Neither contains the marketplace catalog, evaluation code, data, screenshots or results.
+
+To repeat the Copilot installation check in a disposable profile, run these commands from the checkout.
+
+```sh
+copilot plugin marketplace add "$PWD"
+copilot plugin install purejsimage@purejsimage-skills
+copilot plugin list
+```
 
 **Checks completed locally**
 
 - Agent Skills reference validator and [portable schema 1.0.0](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json) passed. Claude Code 2.1.357 strict directory validation passed on the repo and extracted archive.
 - A local install with skills 1.12.2 found one skill. The installer used a shared location for Codex, Cursor and GitHub Copilot and a link for Claude Code. Claude installed the marketplace plugin with one skill and no hooks, agents or servers. Codex installed the unpacked portable build via a temporary local marketplace.
+- The public branch installed with the skills CLI in a fresh project. A second install from the GitHub archive matched the source. Rebuilding the archive produced identical plugin checksums.
+- GitHub Copilot CLI 1.0.129 installed and enabled the plugin from a local marketplace with one skill. Vally 0.20.0 passed both strict checks on the downloaded skill, including specification compliance and file references.
 - The [Cursor template validator](https://github.com/cursor/plugin-template) accepted the manifest in a temporary marketplace fixture. It noted the absent optional hooks and MCP configuration. Editor activation remains unverified.
 - Two builds in one environment produced identical ZIPs. The local Node and Chromium recipes passed against the published npm package. The [evaluation notes](evals/README.md) separate tool choice from task accuracy.
 
@@ -84,7 +95,7 @@ The script compares metadata, verifies local links and the file list, and prints
 | 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | Awaiting merge |
 | 2 · [Claude directory](https://claude.ai/directory/manage) | Use a paid account connected to GitHub with push access. Select the public repo root. Run the portal checks and review the description and icon. [Submission guide](https://claude.com/docs/plugins/submit) · [Checklist](https://claude.com/docs/plugins/pre-submission-checklist) | Awaiting owner |
 | 3 · [ChatGPT and Codex](https://platform.openai.com/plugins) | Confirm [publisher verification and permissions](https://developers.openai.com/plugins/deploy/submission). Choose Skills only. Upload `purejsimage-claude-0.1.0.zip` using [Claude archive import](https://developers.openai.com/plugins/guides/submit-claude-plugin). Review converted metadata, test both references and a code-only request, and disclose execution requirements. | Awaiting owner |
-| 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Test in Copilot and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Needs client test |
+| 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Try the installed skill in a live Copilot session and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Install and lint passed. Live session pending |
 | 5 · [Cursor Marketplace](https://cursor.com/marketplace/publish) | Verify the root [Cursor manifest](.cursor-plugin/plugin.json) in Cursor with a fresh project and submit the GitHub source. | Needs client test |
 | 6 · [Skills Directory](https://www.skillsdirectory.com/submit) | Sign in with GitHub and submit the public skill URL. | Awaiting owner |
 | [SkillsMP](https://skillsmp.com/) | Search for the repo after public indexing. | Monitor |
