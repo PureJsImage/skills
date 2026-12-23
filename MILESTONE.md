@@ -1,26 +1,29 @@
 # First public image skill
 
-[PureJsImage issue 118](https://github.com/PureJsImage/PureJsImage/issues/118) tracks the release across both repositories.
+[PureJsImage issue 118](https://github.com/PureJsImage/PureJsImage/issues/118) tracks the release. The [submission sheet](SUBMISSIONS.md) has the commands and listing copy.
 
 ## Package
 
 - [x] Start a standalone repository with the existing MIT license.
-- [ ] Build one portable skill for uploads, inspection and scientific samples.
-- [ ] Check commands against a real npm release. Preserve original files and report losses.
-- [ ] Validate the skill, portable manifest, Claude and Cursor metadata.
-- [ ] Install from a clean checkout and check the skill seen by each client.
-- [ ] Build and test a small, reproducible skills-only ZIP.
+- [x] Build one portable skill for uploads, inspection and scientific samples.
+- [x] Verify the examples against npm 0.29.0 with real inputs and check preserved originals.
+- [x] Validate the skill, portable manifest, Claude plugin and Cursor metadata.
+- [x] Test local installation, check the exposed skill count and build reproducible archives.
 
 ## Evidence
 
-- [ ] Check real outputs with an independent reader, including an offline browser.
-- [ ] Compare with and without the skill on identical tasks. Include near misses and unseen prompts.
-- [ ] Record limitations, silent errors and costs separately from activation.
-- [ ] Keep automated checks fast, local and free of model calls.
+- [x] Check real outputs with independent readers in Node and a browser.
+- [x] Run the same tasks with and without the optional skill. Compare direct requests separately.
+- [x] Publish per-task grades, observed limitations and unavailable metrics. Keep model calls out of CI.
+- [x] Prepare 20 trigger cases and the local packaging check.
+- [ ] Run fresh Codex and Claude Code sessions for standalone and packaged activation, including near misses. Record true and false activation rates, elapsed time and costs when available.
+- [ ] Compare clean projects with installs allowed, separately from the preinstalled trial.
+- [ ] Pair the uncalibrated mask with a calibrated input and check both in the same page.
 
 ## Hand off
 
-- [ ] Prepare the listing text, icon, screenshots, review instructions and submission links.
-- [ ] Open a separate documentation change in the library.
-- [ ] After merge, check the short GitHub install command against main.
-- [ ] Maintainer reviews version, licensing and listings before submitting. Record approvals separately.
+- [x] Prepare listing copy, icon, screenshots, review steps and submission links.
+- [x] Prepare a separate library documentation change.
+- [ ] Verify the short GitHub install command from the default branch after merge.
+- [ ] Verify in Copilot and Cursor. Record the version and immutable SHA for review.
+- [ ] Maintainer reviews, tags and submits each chosen listing. Track approvals separately.

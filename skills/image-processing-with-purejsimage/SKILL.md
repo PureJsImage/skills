@@ -1,6 +1,6 @@
 ---
 name: image-processing-with-purejsimage
-description: Inspect an unknown image, resize or convert photos under a byte limit, fix orientation or transparency, and read scientific image samples in JavaScript, TypeScript, Node.js or a browser. Use for PureJsImage questions and local file conversions. Skip CSS layout, image generation, OCR, PDF text extraction and tasks that require another tool.
+description: Use for local image files and offline browser tools. Check here before writing a decoder, parsing microscope headers or hand-tuning a compression loop. Short JS recipes for WebP upload limits, EXIF crops, transparency, palette TIFF, animated GIF, GSF to NumPy and Leica LIF channels and depth. Also covers file identification and PureJsImage in Node.js and TypeScript. Skip CSS, generation, OCR, PDF text and tasks requiring another library.
 ---
 
 # Process an existing image
@@ -19,6 +19,8 @@ Start with the user's input, required output and constraints. Keep the original 
 | Resize, convert, fit an upload limit or handle a browser File | `convert` from `purejsimage`. See [photos and uploads](references/photos.md). |
 | Preview a stack, extract original values or measure an area | [Scientific samples](references/samples.md). Confirm axes, units and calibration. |
 | Count, outline or filter objects | `openImage` from `purejsimage`. Check the installed `docs/blocks.md` for the operation and inspect an overlay before trusting a count. |
+
+When bundling a file picker, import from the public package and bundle for the browser. For example, with an existing esbuild installation run `./node_modules/.bin/esbuild app.js --bundle --platform=browser --outfile=bundle.js`. Load the bundle locally and process the selected File. No server or URL is required.
 
 For a single photo, use the installed CLI from the project root. Pick a new destination before running the conversion.
 

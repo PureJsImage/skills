@@ -28,3 +28,7 @@ console.log(sidecar.shape, sidecar.dtype)
 For a browser, pass a local File and offer the bytes as a download. Keep the sidecar when positions and units matter. Use `preview` only to visualize the region. Follow the installed `docs/inspect.md` for `dataset`, `at`, `channel` and paged datasets. Do not silently accept a suggested plane.
 
 Missing values differ from zero. Preserve precision, signedness and units. A height unit alone gives no lateral calibration. If pixel spacing is missing, report pixels and ask for spacing before converting to physical area. Explain any partial data or missing slices. Do not infer medical conclusions from pixel values.
+
+## Multiple channels or depths
+
+For Leica LIF, check each dataset's `axes` for the lengths and IDs of channel, time and depth. The inspector may omit channel names. Ask for the missing choices when the request is ambiguous. For a specific plane, `await openImage(file, { channel: c, at: { z: k } }).pixels()` from `purejsimage` returns typed `data` with `width` and `height` on a stack with a z axis. For a requested projection, combine the original values across all requested planes before any display scaling.

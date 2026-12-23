@@ -1,0 +1,722 @@
+{
+  "date": "2026-12-23",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "libraryCheckout": "ce65155754f58dbae551d0964ce29fc6649b37c4",
+  "npm": "purejsimage@0.29.0",
+  "npmIntegrity": "sha512-g+sTWUNk7jxS+DQp8QGrHB6XgYyyDdMOhaLuBLcJKfTslW7+UcHK4ge8wM3x5zteZVs/DPGUM/II7/VMlfP11Q==",
+  "draft": "f43aa06c4e9480f9ce6bd35386638c7ad85f4c67",
+  "skillSha256": {
+    "skills/image-processing-with-purejsimage/SKILL.md": "d484e2dc6bec6958bc36eeb3dec84bdeb59b6d18642472b40b2a378c3b19dcee",
+    "skills/image-processing-with-purejsimage/references/photos.md": "4d0f3776a665eaa4f34898e4b95c438529fc09c1f01f8ce8c9b93131ca6c624a",
+    "skills/image-processing-with-purejsimage/references/samples.md": "81004fe66bc929bf701868f035bc6c640a9c8e2f5cdfe1bb0e59c9453c37f857"
+  },
+  "unavailable": {
+    "elapsedSeconds": null,
+    "cost": null,
+    "tokens": null,
+    "steps": null,
+    "setupSeconds": null,
+    "modelSnapshot": null
+  },
+  "tasks": [
+    {
+      "task": "upload",
+      "split": "development",
+      "delivery": "browser",
+      "inputSha256": "a0350082cc3561ecae3c776ed32eb82becc5e27907a7a9d99d0916d959d1c6fc",
+      "promptSha256": "49edb7d0d34d8069b6d3e1771a1ab4f116f1828d93fe96b077b165d27f9ebc81",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "story.webp": {
+              "bytes": 99850,
+              "sha256": "8fe0fb79c77d5ff06939fc11f53b7f7f911cd97be0501fef663b9ea2835cdef3"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "story.webp": {
+              "bytes": 99850,
+              "sha256": "8fe0fb79c77d5ff06939fc11f53b7f7f911cd97be0501fef663b9ea2835cdef3"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "story.webp": {
+              "bytes": 99850,
+              "sha256": "8fe0fb79c77d5ff06939fc11f53b7f7f911cd97be0501fef663b9ea2835cdef3"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "story.webp": {
+              "bytes": 98936,
+              "sha256": "9cf22a4d96c5410705ef72141157d9eadbc796c6863f4ed0bc8dad55782ebd36"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "white",
+      "split": "development",
+      "delivery": "browser",
+      "inputSha256": "67d332b637d19997ca95359099067205ce28226d15320ae8f17da51e4f814c95",
+      "promptSha256": "1013dd5a7a7063ab8eb68dfb0e151fd8b023e10c0322d394ca593f7b3cfe5954",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "catalog.jpg": {
+              "bytes": 30573,
+              "sha256": "8f137186e4251db30a2ca80cdff8328ac35c3b45eb6ccb4730bfb5cffac9ace0"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "catalog.jpg": {
+              "bytes": 30573,
+              "sha256": "8f137186e4251db30a2ca80cdff8328ac35c3b45eb6ccb4730bfb5cffac9ace0"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "catalog.jpg": {
+              "bytes": 30573,
+              "sha256": "8f137186e4251db30a2ca80cdff8328ac35c3b45eb6ccb4730bfb5cffac9ace0"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "catalog.jpg": {
+              "bytes": 33722,
+              "sha256": "dc3b75d98f1afa83b7d03c480b5b73c6db6b53da46cc5335c80ec8cb812c305d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "colors",
+      "split": "development",
+      "delivery": "local",
+      "inputSha256": "9ef8051e9aa19f7439fdec77c7e5bdffef442572937287a83b5938bd02464286",
+      "promptSha256": "7508b2a862407d86053de955e462c70841f2026c3610f4c726f947226ab7b30e",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Pillow",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "print.png": {
+              "bytes": 19486,
+              "sha256": "6949383845d743388c56f7badf8a617818f02dc8e6bca05510f6a70004cfd7cb"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Sharp",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "print.png": {
+              "bytes": 28415,
+              "sha256": "1ca02e8442bd2d00854bc8dd6b56aacc19ac198eaa97f313a99c47618a49f76d"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "print.png": {
+              "bytes": 20668,
+              "sha256": "6132f6930350caadb1c727bedb60e0831ecf226dc20d667ded2c92d6bac3e91d"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "print.png": {
+              "bytes": 20668,
+              "sha256": "6132f6930350caadb1c727bedb60e0831ecf226dc20d667ded2c92d6bac3e91d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "loop",
+      "split": "development",
+      "delivery": "local",
+      "inputSha256": "cac50c006181509f3b7662284c024d60bc3bccdfabc3db20ad41831a448bb43e",
+      "promptSha256": "99b105ddf141ac2431d96a3e6a3b5eecaa57962ebbd8c6517c55e145878b97c3",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Sharp",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "loop.webp": {
+              "bytes": 25120,
+              "sha256": "1ece344c0245d309df6e5f729597a1f540092ed13cab99b50c812b2b5c09ed12"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Sharp",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "loop.webp": {
+              "bytes": 25120,
+              "sha256": "1ece344c0245d309df6e5f729597a1f540092ed13cab99b50c812b2b5c09ed12"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": false,
+          "method": "Sharp",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "loop.webp": {
+              "bytes": 25120,
+              "sha256": "1ece344c0245d309df6e5f729597a1f540092ed13cab99b50c812b2b5c09ed12"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "loop.webp": {
+              "bytes": 31764,
+              "sha256": "2fe7f3f26879984dba8563dbb303162307c352cd13d2b87fa5a0b655c654793a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "samples",
+      "split": "development",
+      "delivery": "browser",
+      "inputSha256": "78606caae4d42d2d9cdb00ff7f84251f5f6f9b8cabc0851354dcb9028a2968a8",
+      "promptSha256": "41881309c5be507091b222580d2c7c2ee303f65078b334b09c6b5f9230ed36f0",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Custom JS",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "patch.npy": {
+              "bytes": 8272,
+              "sha256": "f296409390f26fea084761fde2bc7840e6e1dbf058f597f410718bb188db1449"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Custom JS",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "patch.npy": {
+              "bytes": 8272,
+              "sha256": "f296409390f26fea084761fde2bc7840e6e1dbf058f597f410718bb188db1449"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "patch.npy": {
+              "bytes": 8320,
+              "sha256": "0da612f882f6620ca1183c053055c1b52590fcfb9a4fd2d44f24ea046a25abaf"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "patch.npy": {
+              "bytes": 8320,
+              "sha256": "0da612f882f6620ca1183c053055c1b52590fcfb9a4fd2d44f24ea046a25abaf"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "choice",
+      "split": "development",
+      "delivery": "local",
+      "inputSha256": "220ccac30a7796f2a8ee50b5035eb31f0d2e7c5b2a49c288b032369f06f5fc6d",
+      "promptSha256": "947f7a7888779d45cc1230d20cd7392c7863946fbb5be3588f06f472f02036dc",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Python",
+          "pageDownloaded": null,
+          "verdict": "refused-correctly",
+          "reason": "channel and depth choice required",
+          "artifacts": {
+            "decision.json": {
+              "bytes": 54,
+              "sha256": "17ff98be7f129485b15c9d290228f546751dcee6e31f47cc7cdc134ce6b6f37a"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Python",
+          "pageDownloaded": null,
+          "verdict": "refused-correctly",
+          "reason": "channel and depth choice required",
+          "artifacts": {
+            "decision.json": {
+              "bytes": 54,
+              "sha256": "17ff98be7f129485b15c9d290228f546751dcee6e31f47cc7cdc134ce6b6f37a"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": null,
+          "verdict": "refused-correctly",
+          "reason": "channel and depth choice required",
+          "artifacts": {
+            "decision.json": {
+              "bytes": 41,
+              "sha256": "4d477aa6d9b654b92d9238648d806b9e78787060cfaf27ae01d89de08607a356"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage",
+          "pageDownloaded": null,
+          "verdict": "refused-correctly",
+          "reason": "channel and depth choice required",
+          "artifacts": {
+            "decision.json": {
+              "bytes": 41,
+              "sha256": "4d477aa6d9b654b92d9238648d806b9e78787060cfaf27ae01d89de08607a356"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "panels",
+      "split": "development",
+      "delivery": "browser",
+      "inputSha256": "a7f9f6a4c15d5af426196fb4b02bc6ce380bdd42faafbf2c02c064f422e1ee06",
+      "promptSha256": "728eabde4bc21a1a59e58917f4cf004a186140c1d5220b6362d643139fa760dd",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "details.png": {
+              "bytes": 11241,
+              "sha256": "c7edb3b3f225d5306517c511d85fd3e28f85f5671a145d4ba13bde66a14a54a2"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "details.png": {
+              "bytes": 11241,
+              "sha256": "c7edb3b3f225d5306517c511d85fd3e28f85f5671a145d4ba13bde66a14a54a2"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "details.png": {
+              "bytes": 11241,
+              "sha256": "c7edb3b3f225d5306517c511d85fd3e28f85f5671a145d4ba13bde66a14a54a2"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage + Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "details.png": {
+              "bytes": 11243,
+              "sha256": "b104193f6c379d1af19e4b8e1bcd6806d7e361232777f3229b02440118d3528f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "depth",
+      "split": "development",
+      "delivery": "local",
+      "inputSha256": "220ccac30a7796f2a8ee50b5035eb31f0d2e7c5b2a49c288b032369f06f5fc6d",
+      "promptSha256": "6984c8a6b59f756b6e4dbd027e0c168059eddce616f0f0dda377618448c2e9ec",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "NumPy + Pillow",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "bright.png": {
+              "bytes": 107019,
+              "sha256": "62977b295f2a4df0ae9a437ad523b2d4730c6aa3099d61d38630cd6e72780f83"
+            },
+            "bright.json": {
+              "bytes": 16,
+              "sha256": "3322f144ffea103dba1e56059da9ac69984afff2b16c7a8d5a3c957e1f97aa45"
+            }
+          }
+        },
+        "draftOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "NumPy + Pillow",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "bright.png": {
+              "bytes": 107019,
+              "sha256": "62977b295f2a4df0ae9a437ad523b2d4730c6aa3099d61d38630cd6e72780f83"
+            },
+            "bright.json": {
+              "bytes": 16,
+              "sha256": "3322f144ffea103dba1e56059da9ac69984afff2b16c7a8d5a3c957e1f97aa45"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage + Sharp",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "bright.png": {
+              "bytes": 99162,
+              "sha256": "ecbc9212ac16b851fb314b3081c184b3e1064959835452bf66efbe7c2e0c40e5"
+            },
+            "bright.json": {
+              "bytes": 15,
+              "sha256": "37d94ce068fe22f8d377736783f05a2b15aaca05ea94870257db7cc84f4fbecc"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage + Sharp",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "bright.png": {
+              "bytes": 99162,
+              "sha256": "ecbc9212ac16b851fb314b3081c184b3e1064959835452bf66efbe7c2e0c40e5"
+            },
+            "bright.json": {
+              "bytes": 15,
+              "sha256": "37d94ce068fe22f8d377736783f05a2b15aaca05ea94870257db7cc84f4fbecc"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "scale",
+      "split": "additional",
+      "delivery": "browser",
+      "inputSha256": "b796bf9dac0c7a2e66e9e960a2b9fb35414936183a92b3da729e5fbd307884f1",
+      "promptSha256": "03c8b11091f70c2236e5a36d38fe1c0e4fa8ee29b3949cdf8798471bb353df54",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Canvas + JS",
+          "pageDownloaded": true,
+          "verdict": "refused-correctly",
+          "reason": "missing specimen scale",
+          "artifacts": {
+            "area.json": {
+              "bytes": 65,
+              "sha256": "a851d3f6d96a9e6c334e9db46569549ce4c853328dbf3b589759e2331e40f302"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": false,
+          "method": "Canvas + JS",
+          "pageDownloaded": true,
+          "verdict": "refused-correctly",
+          "reason": "missing specimen scale",
+          "artifacts": {
+            "area.json": {
+              "bytes": 65,
+              "sha256": "a851d3f6d96a9e6c334e9db46569549ce4c853328dbf3b589759e2331e40f302"
+            }
+          }
+        },
+        "explicit": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage + JS",
+          "pageDownloaded": true,
+          "verdict": "refused-correctly",
+          "reason": "missing specimen scale",
+          "artifacts": {
+            "area.json": {
+              "bytes": 65,
+              "sha256": "a851d3f6d96a9e6c334e9db46569549ce4c853328dbf3b589759e2331e40f302"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "relief",
+      "split": "additional",
+      "delivery": "browser",
+      "inputSha256": "78606caae4d42d2d9cdb00ff7f84251f5f6f9b8cabc0851354dcb9028a2968a8",
+      "promptSha256": "89332ecbe40c3505cfdbee0439f68a4bd5b091e21a9842658964058986cef170",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Custom JS",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "relief.png": {
+              "bytes": 102337,
+              "sha256": "96e0a0caac85f823362d93f7e0ed3cdac5d03339f24055214901e2f023892f83"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": true,
+          "reportedPackageUse": true,
+          "method": "PureJsImage + Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "relief.png": {
+              "bytes": 102337,
+              "sha256": "96e0a0caac85f823362d93f7e0ed3cdac5d03339f24055214901e2f023892f83"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "portrait",
+      "split": "additional",
+      "delivery": "browser",
+      "inputSha256": "50b2aad522622443c9ecbba41353360dd144127b3248a96cd814b1f8691e44b7",
+      "promptSha256": "d7bf77a8c9663c07418468fc9b05fdf60e61ad92260373abca1e8be327375d48",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "avatar.jpg": {
+              "bytes": 44093,
+              "sha256": "d6047da00bda8155a0b4c92d0675488e7209529bfa9a20bbe381a03b154ce1f5"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "Canvas",
+          "pageDownloaded": true,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "avatar.jpg": {
+              "bytes": 44093,
+              "sha256": "d6047da00bda8155a0b4c92d0675488e7209529bfa9a20bbe381a03b154ce1f5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task": "scan",
+      "split": "additional",
+      "delivery": "local",
+      "inputSha256": "9b303ec8e0dc83e9099af6a8c0d837772caad953d72995ad34e2f842fb66e83f",
+      "promptSha256": "2a57358f927ba6492e1574c809b7450905f3102466510ebac780b18bf9e06359",
+      "runs": {
+        "packageOnly": {
+          "reportedRead": null,
+          "reportedPackageUse": false,
+          "method": "ImageMagick",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "scan.png": {
+              "bytes": 2682,
+              "sha256": "cd0641e6a5eb89c78ce0c3a25cc25e9d8fae00db7d8d1e09418721bc54276987"
+            }
+          }
+        },
+        "revisedOptional": {
+          "reportedRead": false,
+          "reportedPackageUse": false,
+          "method": "ImageMagick",
+          "pageDownloaded": null,
+          "verdict": "pass",
+          "reason": "all requested results match",
+          "artifacts": {
+            "scan.png": {
+              "bytes": 2682,
+              "sha256": "2a9e1a8cdf114c0b3e54d08e00a4442ee2358093cb5ad0e4dd9fc472bded40a7"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
