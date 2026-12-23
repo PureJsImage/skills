@@ -1,0 +1,38 @@
+---
+name: image-processing-with-purejsimage
+description: Inspect an unknown image, resize or convert photos under a byte limit, fix orientation or transparency, and read scientific image samples in JavaScript, TypeScript, Node.js or a browser. Use for PureJsImage questions and local file conversions. Skip CSS layout, image generation, OCR, PDF text extraction and tasks that require another tool.
+---
+
+# Process an existing image
+
+Start with the user's input, required output and constraints. Keep the original intact. If the project already solves the task well, use its existing approach. Respect requests to use a particular library.
+
+## Choose the right call
+
+1. In a JavaScript project check the package manager and installed version, for example `npm ls purejsimage`. Read the applicable section in `node_modules/purejsimage/AGENTS.md` and its adjacent `docs/` when available. Use the installed public API. The examples here target 0.29.0 on Node.js 22+ and browsers.
+2. If missing, add the package only when the project permits it. For a one-off task use a temporary project or an available local tool. Never silently change a project's dependencies or upgrade a pinned version. If the environment cannot run Node, provide browser or Node code and say which checks remain.
+3. Use local inputs. Do not upload images or include private metadata in logs. For an unfamiliar file inspect the header before decoding. Check `status`, `image`, `datasetCount` and `datasets[].operations`. An open header alone does not prove every pixel decodes.
+
+| Job | Starting point |
+| --- | --- |
+| Identify a file, read dimensions or check orientation | `inspect(input)` from `purejsimage`. Use display dimensions for upright photos. |
+| Resize, convert, fit an upload limit or handle a browser File | `convert` from `purejsimage`. See [photos and uploads](references/photos.md). |
+| Preview a stack, extract original values or measure an area | [Scientific samples](references/samples.md). Confirm axes, units and calibration. |
+| Count, outline or filter objects | `openImage` from `purejsimage`. Check the installed `docs/blocks.md` for the operation and inspect an overlay before trusting a count. |
+
+For a single photo, use the installed CLI from the project root. Pick a new destination before running the conversion.
+
+```sh
+./node_modules/.bin/purejsimage inspect photo.jpg
+./node_modules/.bin/purejsimage convert photo.jpg upload.webp --width 1024 --max-bytes 100000
+./node_modules/.bin/purejsimage inspect upload.webp
+```
+
+For PDF figures, finding copies or aligned comparison, check for the specific operation in the installed guide and exports first. Never infer support from a website example for a newer version. If unavailable, explain the gap and choose a compatible tool. HEIC requires explicit experimental support. Keep it opt-in.
+
+## Check the result
+
+- Enforce the requested byte limit on the actual file. For strictly less than N bytes, cap at N minus one. Preserve requested geometry and transparency. Never quietly discard an animation, change a measurement into colors or invent a scale.
+- Reopen saved files. Verify format, displayed dimensions and frame count. Decode the result to check orientation, alpha or pixel values when relevant. Report any material changes from `result.changes`, including omissions. A missing warning does not establish that metadata was removed.
+- If the tool asks for a dataset, plane or channel and the task leaves the choice open, explain the options. If a hard constraint cannot be met, identify it and leave the original alone.
+- Return the new paths, verified dimensions, byte counts and any failures. Distinguish code you wrote from outputs you actually checked.
