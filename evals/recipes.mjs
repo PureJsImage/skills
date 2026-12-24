@@ -63,7 +63,7 @@ async function newSkills() {
   // Every command in the instructions, with a real file in place of FILE.pdf.
   const commands = readdirSync(skills).flatMap(name =>
     [...readFileSync(new URL(name + '/SKILL.md', skills), 'utf8')
-      .matchAll(/(?:`npx |^\.\/node_modules\/\.bin\/)purejsimage ([^`\n]+)/gm)].map(match => match[1]))
+      .matchAll(/(?:`npx |`\.\/node_modules\/\.bin\/|^\.\/node_modules\/\.bin\/)purejsimage ([^`\n]+)/gm)].map(match => match[1]))
   assert(commands.length >= 10)
   for (const command of commands) purejsimage(...command.replace('FILE.pdf', 'report.pdf').split(' '))
   console.log('All', commands.length, 'commands of the skills OK')

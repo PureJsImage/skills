@@ -4,8 +4,8 @@
   "version": "0.2.0",
   "description": "Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript.",
   "author": {
-    "name": "PureJsImage",
-    "url": "https://github.com/PureJsImage"
+    "name": "Aaron Decker",
+    "url": "https://purejsimage.com/"
   },
   "homepage": "https://purejsimage.com/",
   "repository": "https://github.com/PureJsImage/skills",
@@ -18,5 +18,43 @@
     "pdf",
     "image-comparison",
     "scientific-imaging"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PureJsImage",
+        "shortDescription": "Process images and PDFs",
+        "longDescription": "Use PureJsImage in JavaScript to inspect, resize and convert existing images, fit photos under an upload limit, find copies and visual changes, extract PDF figures and stored text, and read scientific image data.\n\nIncludes three skills for coding agents: image processing, finding and comparing pictures, and extracting pictures from PDFs. The instructions preserve original files, check outputs, report incomplete results, and keep measurements separate from display colors.\n\nThe plugin provides instructions and reference examples. It does not bundle the PureJsImage library or an execution environment. Running examples requires Node.js 22+ or a compatible browser project with the npm package installed. Image and scientific recipes require purejsimage 0.29.0 or newer; finding, comparison and PDF workflows require 0.30.0 or newer. The agent checks the installed version and respects existing project dependencies. In environments without code execution, it can provide code and identify checks that remain unrun.\n\nThe plugin contains no server, credentials, automatic hooks, analytics or upload endpoint. The recommended workflows process files in the user's execution environment; the agent host handles conversation context and files according to its own policies. It does not generate images, perform OCR or provide clinical interpretations.",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Make upright WebP copies of these photos under 100,000 bytes each. Keep the originals and check the outputs.",
+          "Find copies of pictures in this folder, including cropped or rotated copies. Report files you could not check.",
+          "Extract the photos from this PDF at their stored resolution, and tell me which pages they came from."
+        ],
+        "websiteURL": "https://github.com/PureJsImage/skills",
+        "supportURL": "https://github.com/PureJsImage/skills/issues",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "developerName": "Aaron Decker"
+      },
+      "review": {
+        "prompts": [
+          "Make upright WebP copies of these photos, each at most 1024 pixels wide and 100,000 bytes. Preserve the originals and verify the results.",
+          "Which files in photos/ are copies of each other? Include cropped or rotated copies and explain any incomplete checks.",
+          "Compare these two scans that do not line up and identify the changed regions.",
+          "Save the two photos in report.pdf at their original stored resolution.",
+          "Read the order number stored as text in invoice.pdf. If the PDF is a scan without stored text, explain the limitation.",
+          "Read the original height at column 144, row 81 from this GSF file, include its unit, and export the surrounding 3 by 2 region without changing the samples.",
+          "Write a browser file picker that prepares a small WebP locally. Show a preview before any upload.",
+          "Our thumbnails use Sharp. Change their width to 320 pixels and keep Sharp."
+        ],
+        "commerce": false,
+        "commerce_description": "PureJsImage is free and open source. This plugin does not sell products, offer purchases or process payments."
+      },
+      "publication": {
+        "release_notes": "Initial OpenAI submission package for PureJsImage skills 0.2.0. Includes three skills for image processing, finding and comparing pictures, and extracting PDF figures and stored text; two reference guides; OpenAI listing metadata, starter prompts, review prompts and packaged branding. Clarifies dependency checks, local execution, output preservation and unrun checks for independently invoked skills.",
+        "countries": []
+      }
+    }
+  }
 }

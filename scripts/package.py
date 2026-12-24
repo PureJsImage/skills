@@ -41,15 +41,21 @@ market = read(".claude-plugin/marketplace.json")["plugins"]
 check(len(market) == 1 and market[0]["source"] == "./plugins/purejsimage" and
       all(market[0][k] == manifest[k] for k in ("name", "description")), "Check Claude marketplace")
 icon = root / ".claude-plugin/icon.png"
+portable_icon = root / "assets/icon.png"
 check(struct.unpack(">II", icon.read_bytes()[16:24]) == (512, 512), "Expected 512px icon")
 check(set(files) == {p for p in (root / "skills").rglob("*") if p.is_file()}, "Review package contents")
 copies = [*files, root / "LICENSE", icon]
 if "--sync" in sys.argv[1:]:
+    portable_icon.parent.mkdir(exist_ok=True)
+    check(portable_icon.resolve() == portable_icon, "Unexpected symlink in assets/icon.png")
+    shutil.copyfile(icon, portable_icon)
     shutil.rmtree(plugin / "skills", ignore_errors=True)
     for path in copies:
         target = plugin / path.relative_to(root)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
+check(portable_icon.is_file() and portable_icon.read_bytes() == icon.read_bytes(),
+      "Run python3 scripts/package.py --sync to refresh assets/icon.png")
 # The directory refuses scripts, test files and links, so the folder holds nothing else.
 own = {plugin / "README.md", plugin / ".claude-plugin/plugin.json"}
 check({p for p in plugin.rglob("*") if not p.is_dir()} == own | {plugin / p.relative_to(root) for p in copies},
@@ -71,7 +77,7 @@ for doc in [*files, plugin / "README.md", *root.glob("*.md"), *root.glob("evals/
 
 out = root / "dist"
 out.mkdir(exist_ok=True)
-for kind, base, metadata in [("portable", root, ["plugin.json"]),
+for kind, base, metadata in [("portable", root, ["plugin.json", "assets/icon.png"]),
                              ("claude", plugin, [".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md"])]:
     archive = out / f"purejsimage-{kind}-{version}.zip"
     contents = [base / p for p in [*metadata, "LICENSE", *(f.relative_to(root) for f in files)]]
