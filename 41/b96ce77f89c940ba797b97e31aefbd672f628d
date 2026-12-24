@@ -1,0 +1,31 @@
+evals/opening-0.2.0.json
+  s_2e5ebeda0985de::t_b8055bdadac593 1-88
+evals/recipes.mjs
+  s_2e5ebeda0985de::t_51a5ab1153d482 128-146
+skills/find-and-compare-pictures-with-purejsimage/SKILL.md
+  s_2e5ebeda0985de::t_ffb0022c535aca 3,14
+skills/image-processing-with-purejsimage/SKILL.md
+  s_2e5ebeda0985de::t_bcf475ea7c64ff 3,26-27
+MILESTONE.md
+  s_2e5ebeda0985de::t_afe98b65c2565d 48-49
+SUBMISSIONS.md
+  s_2e5ebeda0985de::t_7f4b402eceb2d6 93-95
+evals/README.md
+  s_2e5ebeda0985de::t_93ef53b2ed964b 93,96,100-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "41b96ce77f89c940ba797b97e31aefbd672f628d",
+  "prompts": {},
+  "sessions": {
+    "s_2e5ebeda0985de": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec2fec65-575c-471a-862c-495add3d6249",
+        "model": "unknown"
+      },
+      "human_author": "aaron decker <aaron@ard.ninja>"
+    }
+  }
+}
