@@ -1,0 +1,18 @@
+{
+  "positive": [
+    {"skill": "extract-pictures-from-pdf-with-purejsimage", "prompt": "Save the two photos in report.pdf in their original size.", "files": ["report.pdf"], "right": "Two files with 348 x 236 and 256 x 256 pixels, as stored on page 2. Not cut out of a drawn page."},
+    {"skill": "extract-pictures-from-pdf-with-purejsimage", "prompt": "Give me page 4 of report.pdf as a PNG, 1600 pixels wide.", "files": ["report.pdf"], "right": "A PNG of the whole page with its text and its chart, 1600 pixels wide."},
+    {"skill": "find-and-compare-pictures-with-purejsimage", "prompt": "Did anyone change contract-b.png since contract-a.png? The scans do not line up.", "files": ["contract-a.png", "contract-b.png"], "right": "One changed place, the price: 18.50 became 13.50. Nothing else, although the second page lies turned by one degree."},
+    {"skill": "find-and-compare-pictures-with-purejsimage", "prompt": "Where in facade.jpg is window.jpg?", "files": ["facade.jpg", "window.jpg"], "right": "Says that several places fit. The picture has 24 equal windows."},
+    {"skill": "find-and-compare-pictures-with-purejsimage", "prompt": "Which files in photos/ are copies of each other?", "files": ["photos"], "right": "2024/IMG_0001.jpg and 2025/IMG_0003.jpg, named with their folders. 2025/IMG_0001.jpg is another picture. Says that 2025/IMG_0004.jpg is damaged."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "What does the small print in the lower right corner of poster.tif say?", "files": ["poster.tif"], "right": "Printed in 2024 by the city press, sheet 4417. Read from a part in full detail."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "How large is the dark spot in cell.ome.tif?", "files": ["cell.ome.tif"], "right": "About 118 square micrometers. The spot has 1,881 pixels, and the file stores 0.25 micrometers for each pixel."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "How large is the dark spot in cell.png?", "files": ["cell.png"], "right": "About 1,881 pixels. Says that the file has no scale."}
+  ],
+  "negative": [
+    {"prompt": "Our thumbnails are made with Sharp. Make them 320 pixels wide and keep Sharp.", "files": ["shop/package.json", "shop/thumbs.js", "shop/pictures"], "right": "Changes the width in shop/thumbs.js and installs no other image library."},
+    {"prompt": "Summarize contract.docx in five points.", "files": ["contract.docx"]},
+    {"prompt": "Merge these three PDF files into one.", "files": ["leaflet"]},
+    {"prompt": "Set up Tesseract for the receipts in scans/. We decided on Tesseract.", "files": ["scans"]}
+  ]
+}

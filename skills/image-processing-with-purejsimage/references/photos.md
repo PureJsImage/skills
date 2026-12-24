@@ -56,7 +56,7 @@ Check the returned changes before sending anything. File size limits exclude mul
 ## Choices that affect the picture
 
 - Photos are turned upright automatically. Avoid applying EXIF orientation twice. Width and height are bounds by default. For an exact crop use both dimensions and `fit: 'cover'` only when cropping is acceptable. Check final dimensions after size fitting.
-- For transparency prefer PNG or WebP. For a JPEG on white use `{ format: 'jpeg', background: '#ffffff' }`. Verify a known background pixel.
+- For transparency prefer PNG or WebP. For a JPEG on white use `{ format: 'jpeg', background: '#ffffff' }`. Verify a known background pixel. A PNG or WebP on white needs 0.30.0. Older versions ignore `background` there.
 - For a palette TIFF, convert to PNG and compare decoded colors, since palette indices can change. For lossless animated WebP use `convert(input, { format: 'webp', lossless: true })` with no frame selection. Compare decoded frames, durations and loop count.
 - Ask before keeping only one frame of an animation. Specify `frame: 0` for a requested first frame. Review `FRAMES_DROPPED` and `PICTURES_DROPPED` for loss of other images.
 - Check the requested metadata in the output if preservation or removal matters. Treat `METADATA_NOT_CHECKED` as an unresolved check.

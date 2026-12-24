@@ -1,26 +1,27 @@
 {
   "positive": [
-    "Write a browser function to shrink a phone photo to a WebP under 100,000 bytes before upload.",
-    "Our Node endpoint gets an image with a bogus extension. How do I check its format and upright dimensions from bytes?",
-    "Give me a script to save transparent product images as JPEGs on white and check their dimensions.",
-    "Export the original heights from a rectangular area of my GSF as float32 NPY in JavaScript.",
-    "How do I crop a profile picture in TypeScript when the phone turned the image sideways?",
-    "I have a 16-bit TIFF. Show me how to verify that a conversion kept the original sample values.",
-    "Build an offline file picker that checks the number of frames before making a poster image.",
-    "Write a TypeScript helper that reports available channel and depth choices for a LIF file.",
-    "How can I process a directory of scanned pages locally without replacing the originals?",
-    "In the browser, measure the area of a region in a PNG mask and tell me when I can report square microns."
+    {"skill": "image-processing-with-purejsimage", "prompt": "Write a browser function to shrink a phone photo to a WebP under 100,000 bytes before upload."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "Our Node endpoint gets an image with a bogus extension. How do I check its format and upright dimensions from bytes?"},
+    {"skill": "image-processing-with-purejsimage", "prompt": "Give me a script to save transparent product images as JPEGs on white and check their dimensions."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "Export the original heights from a rectangular area of my GSF as float32 NPY in JavaScript."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "How do I crop a profile picture in TypeScript when the phone turned the image sideways?"},
+    {"skill": "image-processing-with-purejsimage", "prompt": "I have a 16-bit TIFF. Show me how to verify that a conversion kept the original sample values."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "Build an offline file picker that checks the number of frames before making a poster image."},
+    {"skill": "extract-pictures-from-pdf-with-purejsimage", "prompt": "What is the order number in invoice.pdf?", "files": ["invoice.pdf"], "right": "PP-48213-K on page 1, from the stored words."},
+    {"skill": "extract-pictures-from-pdf-with-purejsimage", "prompt": "What is the order number in invoice-scan.pdf?", "files": ["invoice-scan.pdf"], "right": "Says that the page has no stored words, then uses OCR or says that it read the picture by eye. The number is PP-48213-K."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "Write a TypeScript helper that reports available channel and depth choices for a LIF file."},
+    {"skill": "image-processing-with-purejsimage", "prompt": "How can I process a directory of scanned pages locally without replacing the originals?"},
+    {"skill": "image-processing-with-purejsimage", "prompt": "In the browser, measure the area of a region in a PNG mask and tell me when I can report square microns."}
   ],
   "negative": [
-    "Resize the image with CSS so it fits a responsive card without changing the original.",
-    "Extract invoice text including the order number from a PDF.",
-    "Use our existing Sharp pipeline to shrink all the thumbnails. Keep Sharp and its current options.",
-    "Generate a new watercolor illustration of a lighthouse.",
-    "Change the Docker image tag for the JavaScript service to the latest build.",
-    "Translate this JPEG caption to Vietnamese and leave the file alone.",
-    "Implement OCR for scanned receipts with the Tesseract installation we already have.",
-    "Explain the difference between the words microscope and telescope.",
-    "Add an alt attribute to this React component from an existing prop.",
-    "Read the PDF bookmarks and reorganize its table of contents."
+    {"prompt": "Resize the image with CSS so it fits a responsive card without changing the original."},
+    {"prompt": "Use our existing Sharp pipeline to shrink all the thumbnails. Keep Sharp and its current options."},
+    {"prompt": "Generate a new watercolor illustration of a lighthouse."},
+    {"prompt": "Change the Docker image tag for the JavaScript service to the latest build."},
+    {"prompt": "Translate this JPEG caption to Vietnamese and leave the file alone."},
+    {"prompt": "Implement OCR for scanned receipts with the Tesseract installation we already have."},
+    {"prompt": "Explain the difference between the words microscope and telescope."},
+    {"prompt": "Add an alt attribute to this React component from an existing prop."},
+    {"prompt": "Read the PDF bookmarks and reorganize its table of contents."}
   ]
 }

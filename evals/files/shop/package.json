@@ -1,0 +1,9 @@
+{
+  "type": "module",
+  "scripts": {
+    "thumbs": "node thumbs.js"
+  },
+  "dependencies": {
+    "sharp": "^0.35.0"
+  }
+}

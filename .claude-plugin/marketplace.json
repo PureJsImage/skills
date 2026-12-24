@@ -7,10 +7,10 @@
     {
       "name": "purejsimage",
       "source": "./",
-      "description": "Inspect image files, prepare photos for uploads and read scientific samples with PureJsImage in JavaScript."
+      "description": "Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript."
     }
   ],
   "metadata": {
-    "description": "Image processing workflows for JavaScript and TypeScript projects."
+    "description": "Image and PDF skills for JavaScript and TypeScript projects."
   }
 }

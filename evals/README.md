@@ -74,10 +74,50 @@ node evals/grade.mjs "$lib" upload "$lab/a"
 node evals/grade.mjs "$lib" upload "$lab/b"
 ```
 
+## Check the skills of version 0.2.0
+
+Everything above is the record of version 0.1.0 with one skill. To replay it, use the `skills/` folder of tag `v0.1.0`. Without a version, both scripts expect 0.29.0. For version 0.2.0, install purejsimage 0.30.0 and name it as the last argument.
+
+```sh
+npm install --prefix "$lab/project" purejsimage@0.30.0
+node evals/recipes.mjs "$lib" "$lab/project" 0.30.0
+node evals/stage.mjs "$lib" "$lab/project" upload "$lab/a" "$lab/b" 0.30.0
+```
+
+With 0.30.0 the recipe check also runs every command in the three skills. It checks these results with the files in [files](files/SOURCES.md):
+
+- a crop found in a folder with two equal file names and one damaged file
+- one changed price in two scans that do not line up
+- two figures of a PDF with their stored pixels, and a drawn page
+- the stored words of an invoice, and a scan without words
+- a scan that is turned by one degree, and a layer of a PSD file with its transparency
+- a part of a large picture, and an area with and without a stored scale
+
+Use a library checkout at tag `v0.30.0`. `stage.mjs` copies all three skills. The recipes passed with 0.30.0 from npm on December 24, 2026.
+
+`node evals/make-files.mjs "$lib"` makes the files again. It needs a library checkout of 0.30.0 or newer, which supplies Sharp and five sample pictures. Text is drawn with the DejaVu fonts, so another computer can give other pixels.
+
+## Do the skills of version 0.2.0 open?
+
+One fresh session for each request on December 24, 2026, in a project with the three skills, purejsimage 0.30.0 from npm, Sharp and Jimp. [Every request and result](opening-0.2.0.json).
+
+| Client | Texts | Opened a skill when it fits | Opened one when it does not fit |
+| --- | --- | ---: | ---: |
+| Claude Code 2.1.312, Sonnet 5.6 | First version | 24 of 30 | 0 of 27 |
+| Claude Code 2.1.312, Sonnet 5.6 | This version | 30 of 30 | 0 of 27 |
+| Claude Code 2.1.312, Sonnet 5.6 | This version, 20 new requests | 10 of 10 | 0 of 10 |
+| Codex 0.179.0, GPT-6.1 Terra, low effort | First version, same skill names | 22 of 30 | 0 of 27 |
+
+- Every skill that opened was the one that fits.
+- We changed the descriptions after reading the misses of the first version, so the 30 of 30 is a result on known requests. The 20 new requests were written before that run and used once.
+- Codex sees only the names of the skills at the start. The names did not change, so we did not repeat it.
+- Three more requests ask for text in a PDF. No skill opened for them.
+- Each request ran once per version. A session stops when a skill opens, so this does not measure right answers. We added two rows and a line to the texts after the last run. The descriptions stayed the same.
+
 ## Release checks still to run in real clients
 
-Use the [10 positive prompts and 10 near misses](triggers.json). Keep the last three of each for a final check. Try a named invocation first, then use fresh sessions without any package hint. Test standalone and plugin installs separately. Run each prompt three times per client and installation mode. Report positive activations out of 30 and false activations out of 30 separately. Track explicit reads or invocations, actual imports and correct outputs separately. Keep sensitive traces out of this repo.
+Use the [12 fitting prompts and 9 near misses](triggers.json) and the [8 fitting requests and 4 near misses with files](cases.json). Each fitting one names the skill that should open. `right` says what a correct answer contains. Keep the last three of each list in `triggers.json` for a final check. Try a named invocation first, then use fresh sessions without any package hint. Test standalone and plugin installs separately. Run each prompt three times per client and installation mode. Report the expected skill, another skill of this repository and false activations separately. Track explicit reads or invocations, actual imports and correct outputs separately. Keep sensitive traces out of this repo.
 
-- In Codex, run `codex exec --ephemeral --json "PROMPT"` from an isolated test project. Inspect events for the skill read and confirm in a trace when the event is ambiguous. Mark missing evidence as unknown.
-- In Claude Code, generate cases in a new temporary plugin copy with `python3 evals/claude-cases.py "$lab/plugin"`. Inspect the copy, then run `claude plugin eval "$lab/plugin" --runs 3 --ablation none --no-publish`. A matching grader means the skill fired, including on negatives where that counts as an error. Check the current client and spending limits first.
-- Separately compare fresh projects with only the skill and installs permitted against an empty project. Preserve the library benchmark's free-choice group without package or skill. Track install success, refusals, silent errors and costs per correct result. Keep paid runs and fixture downloads out of CI.
+- In Codex, run `codex exec --ephemeral --json "PROMPT"` from an isolated test project with the named files. Inspect events for the skill read and confirm in a trace when the event is ambiguous. Mark missing evidence as unknown.
+- In Claude Code, generate cases in a new temporary plugin copy with `python3 evals/claude-cases.py "$lab/plugin"`. Inspect the copy, then run `claude plugin eval "$lab/plugin" --runs 3 --ablation none --no-publish --scaffold`. `--scaffold` puts the files of a case into its folder. Read the graders one by one, because the score of a case mixes them. `expected` matches when the named skill opened, `other` when another skill of this repository opened, and `fired` when any of them opened for a near miss, which counts as an error. Check the current client and spending limits first.
+- Separately compare fresh projects with only the skills and installs permitted against an empty project. Preserve the library benchmark's free-choice group without package or skill. Track install success, refusals, silent errors and costs per correct result. Keep paid runs and fixture downloads out of CI.
