@@ -51,6 +51,6 @@ Finding, comparing and PDF work need purejsimage 0.30.0.
 ## Hand off
 
 - [x] Update the listing copy.
-- [ ] Take the installation screenshot again when the documentation for 0.30.0 is online.
+- [ ] Describe three skills on [the agent page of the documentation](https://purejsimage.com/docs/agents/#skill). It describes 0.1.0. Then take the installation screenshot again.
 - [ ] Verify in one live Copilot session and one live Cursor session.
 - [ ] Maintainer reviews, tags `v0.2.0` and submits each chosen listing.

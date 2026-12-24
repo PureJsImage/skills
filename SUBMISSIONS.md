@@ -57,7 +57,7 @@ The [cases with files](evals/cases.json) have small inputs for the PDF, copies a
 
 **Optional supporting images**
 
-- [Install the skill and check the package version](listing/install.jpg) shows the library documentation for 0.29.0 with one skill. Take it again for 0.2.0 before you use it.
+- [Install the skill and check the package version](listing/install.jpg) shows the library documentation for 0.29.0 with one skill. Do not use it for 0.2.0. Take it again when that page describes three skills.
 - [Convert Old Faithful and inspect the generated JavaScript](listing/convert.jpg) shows the actual library demo. Photograph by [USGS Communications and Publishing](https://commons.wikimedia.org/wiki/File:Old_Faithful_(121394).jpg), US public domain.
 
 Both are 1350 × 900 browser captures of a local documentation build from version 0.1.0. Label these as documentation and demo views. Where a portal asks for an in-client screenshot, use that client's tested session.
