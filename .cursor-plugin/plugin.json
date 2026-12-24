@@ -1,6 +1,6 @@
 {
   "name": "purejsimage",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript.",
   "author": {
     "name": "Aaron Decker",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "purejsimage",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript.",
   "author": {
     "name": "Aaron Decker",
@@ -52,7 +52,7 @@
         "commerce_description": "PureJsImage is free and open source. This plugin does not sell products, offer purchases or process payments."
       },
       "publication": {
-        "release_notes": "Initial OpenAI submission package for PureJsImage skills 0.2.0. Includes three skills for image processing, finding and comparing pictures, and extracting PDF figures and stored text; two reference guides; OpenAI listing metadata, starter prompts, review prompts and packaged branding. Clarifies dependency checks, local execution, output preservation and unrun checks for independently invoked skills.",
+        "release_notes": "PureJsImage skills 0.2.1 adds dependency checks and guidance for preserving original files and choosing unused output paths when running the PDF and comparison skills independently. Includes the plugin icon and metadata in the portable archive.",
         "countries": []
       }
     }

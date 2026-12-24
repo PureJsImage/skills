@@ -1,6 +1,6 @@
 # Maintainer submission sheet
 
-Version **0.2.0** has three skills in one plugin. Finding, comparing and PDF work need **purejsimage 0.30.0**. The recipes for photos and samples also run with 0.29.0. [The tracking issue](https://github.com/PureJsImage/PureJsImage/issues/118) stays open through release checks. All directory submissions and approvals are manual. The `v0.2.0` tag predates the directory packaging changes. Build from the chosen submission commit and record its SHA.
+Version **0.2.1** has three skills in one plugin. Finding, comparing and PDF work need **purejsimage 0.30.0**. The recipes for photos and samples also run with 0.29.0. [The tracking issue](https://github.com/PureJsImage/PureJsImage/issues/118) stays open through release checks. All directory submissions and approvals are manual. Build from the `v0.2.1` tag and record its commit SHA with each submission.
 
 ## OpenAI submission
 
@@ -14,7 +14,7 @@ Run these commands from a clean checkout with Python 3.10 or newer. The separate
 
 ```sh
 python3 scripts/package.py
-python3 scripts/validate-openai.py dist/purejsimage-portable-0.2.0.zip
+python3 scripts/validate-openai.py dist/purejsimage-portable-0.2.1.zip
 ```
 
 The checker compares the archive with this checkout and validates its listing, icon, skills and references. Save the printed SHA-256 with the commit used for the upload. The ZIP contains the license, icon and skill instructions. Users install the npm library separately.
@@ -51,7 +51,7 @@ npx skills@1.12.2 add PureJsImage/skills -a codex -a claude-code
 | Source | [PureJsImage/skills](https://github.com/PureJsImage/skills) at repository root. For Claude, the folder `plugins/purejsimage` |
 | Homepage | [purejsimage.com](https://purejsimage.com/) |
 | Support | [GitHub issues](https://github.com/PureJsImage/skills/issues) |
-| Version and license | 0.2.0 · MIT |
+| Version and license | 0.2.1 · MIT |
 | Keywords | image-processing, javascript, typescript, webp, pdf, image-comparison, scientific-imaging |
 | Icon | [512 × 512 PNG](.claude-plugin/icon.png) |
 
@@ -82,7 +82,7 @@ The [cases with files](evals/cases.json) have small inputs for the PDF, copies a
 
 **Optional supporting images**
 
-- [Install the skill and check the package version](listing/install.jpg) shows the library documentation for 0.29.0 with one skill. Do not use it for 0.2.0. Take it again when that page describes three skills.
+- [Install the skill and check the package version](listing/install.jpg) shows the library documentation for 0.29.0 with one skill. Do not use it for 0.2.1. Take it again when that page describes three skills.
 - [Convert Old Faithful and inspect the generated JavaScript](listing/convert.jpg) shows the actual library demo. Photograph by [USGS Communications and Publishing](https://commons.wikimedia.org/wiki/File:Old_Faithful_(121394).jpg), US public domain.
 
 Both are 1350 × 900 browser captures of a local documentation build from version 0.1.0. Label these as documentation and demo views. Where a portal asks for an in-client screenshot, use that client's tested session.
@@ -132,12 +132,12 @@ copilot plugin list
 
 ## Where to send it
 
-| Priority and destination | Maintainer action | Status for 0.2.0 |
+| Priority and destination | Maintainer action | Status for 0.2.1 |
 | --- | --- | --- |
-| 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | 0.2.0 is tagged. Verify the merged install |
+| 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | Verify the install from `v0.2.1` |
 | 2 · [Claude directory](https://claude.ai/directory/manage) | Use a paid account connected to GitHub with push access. Select the repository `PureJsImage/skills` with the plugin path `plugins/purejsimage`. The portal refused the root at 9460ebc on December 24, 2026, because of the test and packaging files there. Run the portal checks and review the description and icon. [Submission guide](https://claude.com/docs/plugins/submit) · [Checklist](https://claude.com/docs/plugins/pre-submission-checklist) | Awaiting owner |
 | 3 · [OpenAI public directory](https://platform.openai.com/plugins) | Use the [GitHub marketplace](README.md#plugin-option) for direct installs. Revisit [public submission](#openai-submission) when eligible. | Blocked by publisher eligibility on December 24, 2026 |
-| 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Try the installed skills in a live Copilot session and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Install and lint passed with 0.1.0. Repeat with 0.2.0. Live session pending |
+| 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Try the installed skills in a live Copilot session and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Install and lint passed with 0.1.0. Repeat with 0.2.1. Live session pending |
 | 5 · [Cursor Marketplace](https://cursor.com/marketplace/publish) | Verify the root [Cursor manifest](.cursor-plugin/plugin.json) in Cursor with a fresh project and submit the GitHub source. | Needs client test |
 | 6 · [Skills Directory](https://www.skillsdirectory.com/submit) | Sign in with GitHub and submit the public URLs of the skills. | 0.2.0 listed December 24, 2026, all three with security grade A: [images](https://www.skillsdirectory.com/skills/purejsimage-image-processing-with-purejsimage), [compare](https://www.skillsdirectory.com/skills/purejsimage-find-and-compare-pictures-with-purejsimage), [PDF](https://www.skillsdirectory.com/skills/purejsimage-extract-pictures-from-pdf-with-purejsimage) |
 | [SkillsMP](https://skillsmp.com/) | Search for the repo after public indexing. | Monitor |

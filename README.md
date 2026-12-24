@@ -43,7 +43,7 @@ The skills are Markdown. To run the examples you also need Node.js 22 or newer a
 npm install purejsimage
 ```
 
-In an existing project, check `npm ls purejsimage` first. Version 0.2.0 of the skills needs purejsimage 0.30.0 for finding, comparing and PDF work. The recipes for photos and scientific samples also run with 0.29.0. The skills send the agent to the guide in the installed package, so it reads about the version that you have.
+In an existing project, check `npm ls purejsimage` first. Version 0.2.1 of the skills needs purejsimage 0.30.0 for finding, comparing and PDF work. The recipes for photos and scientific samples also run with 0.29.0. The skills send the agent to the guide in the installed package, so it reads about the version that you have.
 
 ## Try it
 
