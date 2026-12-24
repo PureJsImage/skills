@@ -13,4 +13,4 @@ Read `node_modules/purejsimage/docs/find-copies.md` for copies in a folder or in
 - Compare scans that do not line up with `--align auto`.
 - Ask for the contact sheet with `--sheet NEW.png` and look at it.
 - Report `failed`, `truncated`, `unchecked` and `notes` with the answer. Name files with their folders. A file without a match can still have a copy.
-- A crop of a repeated part, such as one of many equal windows, fits several places. The answer can name just one of them, so look at the whole picture.
+- A crop of a repeated part, such as one of many equal windows, fits several places. `locate` then answers `unclear`, and `copies` shows one of the places and says so in `reason`. Cut out more, with something that is there only once.
