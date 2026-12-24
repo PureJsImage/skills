@@ -39,7 +39,7 @@ Finding, comparing and PDF work need purejsimage 0.30.0.
 - [x] Run every command and example in the skills with a local build of 0.30.0, and the older recipes with 0.29.0.
 - [x] Name the exact files of the three skills in the packaging check.
 - [x] Install all three from a local folder for Codex and Claude Code, and add them to a project that has 0.1.0.
-- [ ] Run the recipes with 0.30.0 from npm.
+- [x] Run the recipes with 0.30.0 from npm.
 - [ ] Install from GitHub after merge, in an empty project and in one that has 0.1.0. Check the plugin update too.
 
 ## Evidence

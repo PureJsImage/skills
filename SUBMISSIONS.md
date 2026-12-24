@@ -88,9 +88,9 @@ copilot plugin list
 - Claude Code 2.1.312 and 2.1.354 passed strict directory validation on the repo. 2.1.312 also passed the extracted Claude archive.
 - skills 1.12.2 listed three skills from a local folder and installed them for Codex and Claude Code in an empty project. In a project with 0.1.0, a second `add` replaced the old skill and added the two new ones. `update` reported nothing to update for a local folder.
 - Claude Code updated the marketplace plugin from 0.1.0 to 0.2.0 from a local folder and showed three skills, no hooks, agents or servers.
-- The recipes passed with a local build of 0.30.0, and the older ones with 0.29.0 from npm. Every command in the skills ran.
+- The recipes passed with 0.30.0 from npm on December 24, 2026, and the older ones with 0.29.0 from npm. Every command in the skills ran.
 - Two builds produced identical ZIPs. Each holds exactly the listed files of the three skills.
-- Open: the recipes with 0.30.0 from npm, installs from GitHub, the Agent Skills validator, the portable schema, Vally, Copilot, Cursor and every run with a model.
+- Open: installs from GitHub, the Agent Skills validator, the portable schema, Vally, Copilot, Cursor and every run with a model.
 
 **Checks of 0.1.0 completed locally**
 

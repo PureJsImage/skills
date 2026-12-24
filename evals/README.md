@@ -92,7 +92,7 @@ With 0.30.0 the recipe check also runs every command in the three skills. It che
 - the stored words of an invoice, and a scan without words
 - a part of a large picture, and an area with and without a stored scale
 
-`stage.mjs` copies all three skills. The recipes passed with a local build of 0.30.0 on December 24, 2026. The run with the npm release is still open.
+`stage.mjs` copies all three skills. The recipes passed with 0.30.0 from npm on December 24, 2026.
 
 `node evals/make-files.mjs "$lib"` makes the files again. It needs a library checkout of 0.30.0 or newer, which supplies Sharp and five sample pictures. Text is drawn with the DejaVu fonts, so another computer can give other pixels.
 
