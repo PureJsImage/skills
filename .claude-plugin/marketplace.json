@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "purejsimage",
-      "source": "./",
+      "source": "./plugins/purejsimage",
       "description": "Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript."
     }
   ],
