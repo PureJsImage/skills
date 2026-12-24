@@ -1,6 +1,6 @@
 ---
 name: image-processing-with-purejsimage
-description: Use for local image files and offline browser tools. Check here before writing a decoder, parsing microscope headers or hand-tuning a compression loop. Short JS recipes for WebP upload limits, EXIF crops, transparency, palette TIFF, animated GIF, GSF to NumPy and Leica LIF channels and depth. Also covers file identification and PureJsImage in Node.js and TypeScript. Skip CSS, generation, OCR, PDF text and tasks requiring another library.
+description: Use for local image files and offline browser tools. Check here before writing an image matcher, a pixel diff, a decoder, a microscope header parser or a compression loop. Short JS recipes to resize, crop and convert photos, fit WebP uploads under a byte limit, turn EXIF photos upright, put transparent pictures on white, check 16-bit and palette TIFF, keep animated GIF frames, export GSF to NumPy and read Leica LIF channels and depth. Also find resized, cropped or turned copies of a picture in a folder or PDF, find where one picture sits in another, list what changed between two versions or scans, look at pictures too large to view, and save PDF figures, scanned pages and PSD layers. Covers PureJsImage in Node.js, TypeScript and browsers. Skip CSS, generation, OCR, file renaming and tasks that keep another library.
 ---
 
 # Process an existing image
@@ -18,6 +18,11 @@ Start with the user's input, required output and constraints. Keep the original 
 | Identify a file, read dimensions or check orientation | `inspect(input)` from `purejsimage`. Use display dimensions for upright photos. |
 | Resize, convert, fit an upload limit or handle a browser File | `convert` from `purejsimage`. See [photos and uploads](references/photos.md). |
 | Preview a stack, extract original values or measure an area | [Scientific samples](references/samples.md). Confirm axes, units and calibration. |
+| Find copies of a picture, or group pictures that belong together | `findCopies(folder, { of })`. Before you say that a picture is nowhere, check `truncated`, `failed` and `unchecked`. Read `docs/find-copies.md`. Needs 0.30.0. |
+| Find one picture in another, or list what changed | `locate` and `compare`. Read `docs/locate.md`. Needs 0.30.0. |
+| Look at a large picture | `openView`. Read `docs/view.md`. Needs 0.30.0. |
+| Look at a PDF page or read its words | `npx purejsimage view paper.pdf --page 3`, `npx purejsimage text paper.pdf --page 3`. In code `openPdfPages` from `purejsimage/pdf-pages`. Needs 0.30.0. |
+| Take figures or scans out of a PDF | `convert` with `page` or `dataset`. Read `docs/convert.md`. Needs 0.30.0. |
 | Count, outline or filter objects | `openImage` from `purejsimage`. Check the installed `docs/blocks.md` for the operation and inspect an overlay before trusting a count. |
 
 When bundling a file picker, import from the public package and bundle for the browser. For example, with an existing esbuild installation run `./node_modules/.bin/esbuild app.js --bundle --platform=browser --outfile=bundle.js`. Load the bundle locally and process the selected File. No server or URL is required.
@@ -30,7 +35,7 @@ For a single photo, use the installed CLI from the project root. Pick a new dest
 ./node_modules/.bin/purejsimage inspect upload.webp
 ```
 
-For PDF figures, finding copies or aligned comparison, check for the specific operation in the installed guide and exports first. Never infer support from a website example for a newer version. If unavailable, explain the gap and choose a compatible tool. HEIC requires explicit experimental support. Keep it opt-in.
+If the installed version is older than a row needs, say so before you choose another tool. HEIC requires explicit experimental support. Keep it opt-in.
 
 ## Check the result
 
