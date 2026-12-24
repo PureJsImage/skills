@@ -90,11 +90,29 @@ With 0.30.0 the recipe check also runs every command in the three skills. It che
 - one changed price in two scans that do not line up
 - two figures of a PDF with their stored pixels, and a drawn page
 - the stored words of an invoice, and a scan without words
+- a scan that is turned by one degree, and a layer of a PSD file with its transparency
 - a part of a large picture, and an area with and without a stored scale
 
-`stage.mjs` copies all three skills. The recipes passed with 0.30.0 from npm on December 24, 2026.
+Use a library checkout at tag `v0.30.0`. `stage.mjs` copies all three skills. The recipes passed with 0.30.0 from npm on December 24, 2026.
 
 `node evals/make-files.mjs "$lib"` makes the files again. It needs a library checkout of 0.30.0 or newer, which supplies Sharp and five sample pictures. Text is drawn with the DejaVu fonts, so another computer can give other pixels.
+
+## Do the skills of version 0.2.0 open?
+
+One fresh session for each request on December 24, 2026, in a project with the three skills, purejsimage 0.30.0 from npm, Sharp and Jimp. [Every request and result](opening-0.2.0.json).
+
+| Client | Texts | Opened a skill when it fits | Opened one when it does not fit |
+| --- | --- | ---: | ---: |
+| Claude Code 2.1.312, Sonnet 5.6 | First version | 24 of 30 | 0 of 27 |
+| Claude Code 2.1.312, Sonnet 5.6 | This version | 30 of 30 | 0 of 27 |
+| Claude Code 2.1.312, Sonnet 5.6 | This version, 20 new requests | 10 of 10 | 0 of 10 |
+| Codex 0.179.0, GPT-6.1 Terra, low effort | First version, same skill names | 22 of 30 | 0 of 27 |
+
+- Every skill that opened was the one that fits.
+- We changed the descriptions after reading the misses of the first version, so the 30 of 30 is a result on known requests. The 20 new requests were written before that run and used once.
+- Codex sees only the names of the skills at the start. The names did not change, so we did not repeat it.
+- Three more requests ask for text in a PDF. No skill opened for them.
+- Each request ran once per version. A session stops when a skill opens, so this does not measure right answers. We added two rows and a line to the texts after the last run. The descriptions stayed the same.
 
 ## Release checks still to run in real clients
 

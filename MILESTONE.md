@@ -45,7 +45,8 @@ Finding, comparing and PDF work need purejsimage 0.30.0.
 ## Evidence
 
 - [x] Add cases with real files. Each one names the skill that should open and the right answer.
-- [ ] Run them in fresh Codex and Claude Code sessions, with standalone skills and with the plugin.
+- [x] Count in fresh Codex and Claude Code sessions how often the standalone skills open.
+- [ ] Run the cases with files and check the answers, with standalone skills and with the plugin.
 - [ ] Compare clean projects with only the skills and installs allowed.
 
 ## Hand off

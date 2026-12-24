@@ -90,7 +90,9 @@ copilot plugin list
 - Claude Code updated the marketplace plugin from 0.1.0 to 0.2.0 from a local folder and showed three skills, no hooks, agents or servers.
 - The recipes passed with 0.30.0 from npm on December 24, 2026, and the older ones with 0.29.0 from npm. Every command in the skills ran.
 - Two builds produced identical ZIPs. Each holds exactly the listed files of the three skills.
-- Open: installs from GitHub, the Agent Skills validator, the portable schema, Vally, Copilot, Cursor and every run with a model.
+- skills 1.12.2 installed all three from the branch on GitHub, in an empty project and over 0.1.0.
+- In Claude Code a skill opened for 40 of 40 fitting requests and 0 of 37 others. In Codex it opened for 22 of 30 and 0 of 27. [Method and limits](evals/README.md#do-the-skills-of-version-020-open).
+- Open: the short install command from `main`, the Agent Skills validator, the portable schema, Vally, Copilot, Cursor and runs that check answers.
 
 **Checks of 0.1.0 completed locally**
 

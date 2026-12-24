@@ -1,6 +1,6 @@
 ---
 name: image-processing-with-purejsimage
-description: Use for local image files and offline browser tools. Check here before writing an image matcher, a pixel diff, a decoder, a microscope header parser or a compression loop. Short JS recipes to resize, crop and convert photos, fit WebP uploads under a byte limit, turn EXIF photos upright, put transparent pictures on white, check 16-bit and palette TIFF, keep animated GIF frames, export GSF to NumPy and read Leica LIF channels and depth. Also find resized, cropped or turned copies of a picture in a folder or PDF, find where one picture sits in another, list what changed between two versions or scans, look at pictures too large to view, and save PDF figures, scanned pages and PSD layers. Covers PureJsImage in Node.js, TypeScript and browsers. Skip CSS, generation, OCR, file renaming and tasks that keep another library.
+description: Use for local image files and offline browser tools. Check here before writing a decoder, a header parser or a compression loop, and before you answer how to do this in JavaScript. Short JS recipes to read format, width, height and rotation, resize, crop and convert photos, fit uploads under a byte limit, turn EXIF photos upright, put transparent pictures on white, turn 16-bit or palette TIFF into PNG and say what was lost, clean a folder of scanned pages, keep animated GIF frames, export GSF heights to NumPy, and read Leica LIF channels and depth. Also look at pictures too large to view, measure areas in masks and save PSD layers. Covers PureJsImage in Node.js, TypeScript and browsers. Skip CSS, generation, OCR, file renaming and tasks that keep another library.
 ---
 
 # Process an existing image
@@ -23,6 +23,8 @@ Start with the user's input, required output and constraints. Keep the original 
 | Look at a large picture | `openView`. Read `docs/view.md`. Needs 0.30.0. |
 | Look at a PDF page or read its words | `npx purejsimage view paper.pdf --page 3`, `npx purejsimage text paper.pdf --page 3 --json`. Read `docs/pdf-pages.md`. In code `openPdfPages` from `purejsimage/pdf-pages`. Needs 0.30.0. |
 | Take figures or scans out of a PDF | `convert` with `dataset` for a figure or `page` for a scan. `inspect` lists them. Read `docs/convert.md`. Needs 0.30.0. |
+| Clean scanned pages | `openImage(file).straighten().evenLight().file({ format: 'png' })` for each file, saved in a new folder. Read `report`, which has the angle and a `CHECK` line when it is unsure. More steps are in `docs/blocks.md`. Needs 0.30.0. |
+| Save a PSD layer | `inspect` lists `layers.items`. Pass the `dataset` of a layer to `convert`. A layer without a `dataset` cannot be saved. Needs 0.30.0. |
 | Count, outline or filter objects | `openImage` from `purejsimage`. Check the installed `docs/blocks.md` for the operation and inspect an overlay before trusting a count. |
 
 When bundling a file picker, import from the public package and bundle for the browser. For example, with an existing esbuild installation run `./node_modules/.bin/esbuild app.js --bundle --platform=browser --outfile=bundle.js`. Load the bundle locally and process the selected File. No server or URL is required.

@@ -125,6 +125,25 @@ async function newSkills() {
   assert.equal(page.width, 1240)
   console.log('Stored words and a scan without words OK')
 
+  // contract-b.png is turned by about one degree. The layer comes from a test file of the library.
+  const psd = 'transparentbg-gimp.psd'
+  copyFileSync(resolve(library, 'tests/fixtures/psd', psd), join(work, psd))
+  const steps = run('--input-type=module', '-e', `
+    import { writeFileSync } from 'node:fs'
+    import { convert, inspect, openImage } from 'purejsimage'
+    const page = await openImage('contract-b.png').straighten().evenLight().file({ format: 'png' })
+    writeFileSync('clean.png', page.bytes)
+    const [{ dataset }] = (await inspect('${psd}')).layers.items
+    writeFileSync('layer.png', (await convert('${psd}', { format: 'png', dataset })).bytes)
+    console.log(page.report)
+  `)
+  assert.equal(steps.status, 0, steps.stderr)
+  near(Number(steps.stdout.match(/Lines at ([\d.]+) degrees clockwise/)[1]), 1, 0.1)
+  await sharp(read('clean.png')).raw().toBuffer()
+  const alpha = (await sharp(read('layer.png')).stats()).channels[3]
+  assert.deepEqual([alpha.min, alpha.max], [0, 255])
+  console.log('Straight page and a PSD layer with its transparency OK')
+
   const print = purejsimage('view', 'poster.tif', '--zoom', '10800,8800,1200,200')
   assert.deepEqual(print.pictureSize, { width: 1200, height: 200 })
   await comparePixels(read(print.picture), sharp(read('poster.tif'), { limitInputPixels: false })
