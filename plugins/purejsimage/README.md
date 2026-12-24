@@ -8,6 +8,12 @@ Give Claude a photo, a folder of pictures, a PDF or an unfamiliar scientific fil
 | Find and compare pictures | Find copies in a folder or in PDF files, find where a crop comes from, list what changed between two versions or scans | 0.30.0 |
 | Pictures from PDF | Save figures and scans, draw whole pages, read the words that a PDF stores | 0.30.0 |
 
+## Install in Claude Code
+
+```text
+/plugin install purejsimage --marketplace PureJsImage/skills
+```
+
 ## Try it
 
 - “Make an upright WebP copy of each photo in this folder, at most 1024 pixels wide and 100,000 bytes. Keep the originals.”

@@ -1,12 +1,31 @@
 # Maintainer submission sheet
 
-Candidate **0.2.0** has three skills in one plugin. Finding, comparing and PDF work need **purejsimage 0.30.0**. The recipes for photos and samples also run with 0.29.0. [The tracking issue](https://github.com/PureJsImage/PureJsImage/issues/118) stays open through release checks. All directory submissions and approvals are manual. No listing has been submitted. Version 0.1.0 is public under tag `v0.1.0`.
+Version **0.2.0** has three skills in one plugin. Finding, comparing and PDF work need **purejsimage 0.30.0**. The recipes for photos and samples also run with 0.29.0. [The tracking issue](https://github.com/PureJsImage/PureJsImage/issues/118) stays open through release checks. All directory submissions and approvals are manual. The `v0.2.0` tag predates the directory packaging changes. Build from the chosen submission commit and record its SHA.
+
+## OpenAI submission
+
+Use the portable ZIP for [ChatGPT and Codex](https://platform.openai.com/plugins). The root [plugin.json](plugin.json) contains the listing, three starter prompts, eight review prompts and release notes. The display name is **PureJsImage** and the subtitle is **Process images and PDFs** in **Developer Tools**. The listing specifies no purchases and targets all available countries.
+
+Run these commands from a clean checkout with Python 3.10 or newer. The separate ZIP checker needs PyYAML and Pillow.
+
+```sh
+python3 scripts/package.py
+python3 scripts/validate-openai.py dist/purejsimage-portable-0.2.0.zip
+```
+
+The checker compares the archive with this checkout and validates its listing, icon, skills and references. Save the printed SHA-256 with the commit used for the upload. The ZIP contains the license, icon and skill instructions. Users install the npm library separately.
+
+1. Select the verified individual identity for Aaron Decker. Upload the portable ZIP as a skills-only plugin.
+2. In **Metadata & Skills**, review the listing and check that all three skills and both references imported. Resolve any required findings. Try a photo conversion, a comparison and a PDF extraction with purejsimage 0.30.0 or newer.
+3. Once the skill scans pass, choose **Submit for review** and complete the required attestations. After approval, choose **Publish plugin**.
+
+The [submission reference](https://developers.openai.com/plugins/deploy/submission-errors#listing-and-interface-errors) makes privacy and terms links optional for skills-only ZIPs. This package links to the repository and its issue tracker. It has no MCP server, so the MCP demo, test cases and reviewer sign-in do not apply.
 
 ## Before sending
 
 1. Install purejsimage 0.30.0 from npm in an empty project and run the [recipe check](evals/README.md#check-the-skills-of-version-020) with it. Read the three skills: [images](skills/image-processing-with-purejsimage/SKILL.md), [find and compare](skills/find-and-compare-pictures-with-purejsimage/SKILL.md) and [PDF](skills/extract-pictures-from-pdf-with-purejsimage/SKILL.md). Run the [activation checks](evals/README.md#release-checks-still-to-run-in-real-clients) before claiming client-specific performance.
 2. After the merge, run the commands below in an empty project. Expect exactly three results. Run the second command in a project with 0.1.0 too. It should replace the old skill and add the two new ones. Start a fresh session and check a named invocation and an ordinary request. Keep tests opted out of installer telemetry.
-3. Review the MIT license and the public source. Pin the approved release to the full 40-character SHA from `git rev-parse HEAD` on a fresh checkout of the merged commit. If tagging, use `v0.2.0`. Rebuild archives from that commit. Submit one version at a time.
+3. Review the MIT license and the public source. Pin the approved release to the full 40-character SHA from `git rev-parse HEAD` on a fresh checkout of the merged commit. Rebuild archives from that commit. Submit one version at a time.
 
 ```sh
 export DISABLE_TELEMETRY=1 DO_NOT_TRACK=1
@@ -21,8 +40,8 @@ npx skills@1.12.2 add PureJsImage/skills -a codex -a claude-code
 | Display name | PureJsImage |
 | Plugin | `purejsimage` |
 | Skills | `image-processing-with-purejsimage`, `find-and-compare-pictures-with-purejsimage`, `extract-pictures-from-pdf-with-purejsimage` |
-| Category | Developer tools |
-| Publisher | [PureJsImage](https://github.com/PureJsImage) |
+| Category | Developer Tools |
+| Publisher | Aaron Decker for OpenAI. The project is [PureJsImage](https://github.com/PureJsImage). |
 | Source | [PureJsImage/skills](https://github.com/PureJsImage/skills) at repository root. For Claude, the folder `plugins/purejsimage` |
 | Homepage | [purejsimage.com](https://purejsimage.com/) |
 | Support | [GitHub issues](https://github.com/PureJsImage/skills/issues) |
@@ -30,7 +49,7 @@ npx skills@1.12.2 add PureJsImage/skills -a codex -a claude-code
 | Keywords | image-processing, javascript, typescript, webp, pdf, image-comparison, scientific-imaging |
 | Icon | [512 × 512 PNG](.claude-plugin/icon.png) |
 
-**Short description**
+**General description**
 
 Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript.
 
@@ -73,9 +92,9 @@ claude plugin validate plugins/purejsimage --profile directory --strict
 vally lint ./skills --strict
 ```
 
-Edit the skills in `skills/`. Then run `python3 scripts/package.py --sync`, which copies them to `plugins/purejsimage`. That folder is the plugin for Claude. It holds only Markdown, the manifest, the license and the icon, because the Claude directory refuses scripts and other files.
+Edit the skills in `skills/` and the shared icon in `.claude-plugin/icon.png`. Run `python3 scripts/package.py --sync` to refresh `assets/icon.png` and the copies in `plugins/purejsimage`. That folder is the plugin for Claude. It holds only Markdown, the manifest, the license and the icon, because the Claude directory refuses scripts and other files.
 
-The script compares metadata, verifies local links and the file list, and prints SHA-256 checksums. It writes two archives in `dist/` with fixed timestamps. The portable archive has root `plugin.json`, the MIT license and the three skills. The Claude archive has the Claude manifest, icon, README, license and the three skills. Neither contains the marketplace catalog, evaluation code, data, screenshots or results.
+The script compares metadata, verifies local links and the file list, and prints SHA-256 checksums. It writes two archives in `dist/` with fixed timestamps. The portable archive has root `plugin.json`, `assets/icon.png`, the MIT license and the three skills. The Claude archive has the Claude manifest, icon, README, license and the three skills. Neither contains the marketplace catalog, evaluation code, data, screenshots or results.
 
 To repeat the Copilot installation check in a disposable profile, run these commands from the checkout.
 
@@ -109,9 +128,9 @@ copilot plugin list
 
 | Priority and destination | Maintainer action | Status for 0.2.0 |
 | --- | --- | --- |
-| 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | 0.1.0 is public. 0.2.0 awaits merge |
+| 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | 0.2.0 is tagged. Verify the merged install |
 | 2 · [Claude directory](https://claude.ai/directory/manage) | Use a paid account connected to GitHub with push access. Select the repository `PureJsImage/skills` with the plugin path `plugins/purejsimage`. The portal refused the root at 9460ebc on December 24, 2026, because of the test and packaging files there. Run the portal checks and review the description and icon. [Submission guide](https://claude.com/docs/plugins/submit) · [Checklist](https://claude.com/docs/plugins/pre-submission-checklist) | Awaiting owner |
-| 3 · [ChatGPT and Codex](https://platform.openai.com/plugins) | Confirm [publisher verification and permissions](https://developers.openai.com/plugins/deploy/submission). Choose Skills only. Upload `purejsimage-claude-0.2.0.zip` using [Claude archive import](https://developers.openai.com/plugins/guides/submit-claude-plugin). Review converted metadata, test all three skills, both references and a code-only request, and disclose execution requirements. | Awaiting owner |
+| 3 · [ChatGPT and Codex](https://platform.openai.com/plugins) | Follow the [OpenAI submission steps](#openai-submission) with the portable ZIP. Check [publisher verification and permissions](https://developers.openai.com/plugins/deploy/submission). | Awaiting owner |
 | 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Try the installed skills in a live Copilot session and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Install and lint passed with 0.1.0. Repeat with 0.2.0. Live session pending |
 | 5 · [Cursor Marketplace](https://cursor.com/marketplace/publish) | Verify the root [Cursor manifest](.cursor-plugin/plugin.json) in Cursor with a fresh project and submit the GitHub source. | Needs client test |
 | 6 · [Skills Directory](https://www.skillsdirectory.com/submit) | Sign in with GitHub and submit the public URLs of the skills. | Awaiting owner |
