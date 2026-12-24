@@ -1,12 +1,23 @@
+<p align="center">
+  <a href="https://purejsimage.com/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://purejsimage.com/assets/brand/purejsimage-accent-for-dark-1024.png">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://purejsimage.com/assets/brand/purejsimage-accent-for-light-1024.png">
+      <source media="(prefers-color-scheme: dark)" srcset="https://purejsimage.com/assets/readme/purejsimage-accent-for-dark-1024.gif">
+      <img src="https://purejsimage.com/assets/readme/purejsimage-accent-for-light-1024.gif" width="354" alt="PureJsImage">
+    </picture>
+  </a>
+</p>
+
 # PureJsImage for coding agents
 
 Give your agent a photo, a folder of pictures, a PDF or an unfamiliar scientific file. These three skills show it how to use [PureJsImage](https://purejsimage.com/), check the result and explain what changed. They work with existing files in Node.js and browser projects.
 
-| Skill | Use it to | Needs purejsimage |
-| --- | --- | --- |
-| [Image processing](skills/image-processing-with-purejsimage/SKILL.md) | Resize and convert photos, stay below an upload limit, inspect files and read scientific samples | 0.29.0 |
-| [Find and compare pictures](skills/find-and-compare-pictures-with-purejsimage/SKILL.md) | Find copies in a folder or in PDF files, find where a crop comes from, list what changed between two versions or scans | 0.30.0 |
-| [Pictures from PDF](skills/extract-pictures-from-pdf-with-purejsimage/SKILL.md) | Save figures and scans, draw whole pages, read the words that a PDF stores | 0.30.0 |
+| Skill | Use it to | Needs purejsimage | Skills Directory |
+| --- | --- | --- | --- |
+| [Image processing](skills/image-processing-with-purejsimage/SKILL.md) | Resize and convert photos, stay below an upload limit, inspect files and read scientific samples | 0.29.0 | [![Security grade of Image processing on Skills Directory](https://www.skillsdirectory.com/api/skills/purejsimage-image-processing-with-purejsimage/badge)](https://www.skillsdirectory.com/skills/purejsimage-image-processing-with-purejsimage) |
+| [Find and compare pictures](skills/find-and-compare-pictures-with-purejsimage/SKILL.md) | Find copies in a folder or in PDF files, find where a crop comes from, list what changed between two versions or scans | 0.30.0 | [![Security grade of Find and compare pictures on Skills Directory](https://www.skillsdirectory.com/api/skills/purejsimage-find-and-compare-pictures-with-purejsimage/badge)](https://www.skillsdirectory.com/skills/purejsimage-find-and-compare-pictures-with-purejsimage) |
+| [Pictures from PDF](skills/extract-pictures-from-pdf-with-purejsimage/SKILL.md) | Save figures and scans, draw whole pages, read the words that a PDF stores | 0.30.0 | [![Security grade of Pictures from PDF on Skills Directory](https://www.skillsdirectory.com/api/skills/purejsimage-extract-pictures-from-pdf-with-purejsimage/badge)](https://www.skillsdirectory.com/skills/purejsimage-extract-pictures-from-pdf-with-purejsimage) |
 
 > Make an upright WebP copy of each photo in this folder. Keep each copy at or below 100,000 bytes and at most 1024 pixels wide. Keep the originals. Show me the dimensions and byte counts, and tell me if any photo failed.
 
