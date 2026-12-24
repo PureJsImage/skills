@@ -1,7 +1,7 @@
 {
   "name": "purejsimage",
-  "version": "0.1.0",
-  "description": "Inspect image files, prepare photos for uploads and read scientific samples with PureJsImage in JavaScript.",
+  "version": "0.2.0",
+  "description": "Prepare photos for uploads, find copies and changes in pictures, take pictures and words from PDF files and read scientific samples with PureJsImage in JavaScript.",
   "author": {
     "name": "PureJsImage",
     "url": "https://github.com/PureJsImage"
@@ -14,6 +14,8 @@
     "javascript",
     "typescript",
     "webp",
+    "pdf",
+    "image-comparison",
     "scientific-imaging"
   ],
   "displayName": "PureJsImage",
