@@ -9,9 +9,7 @@ if len(sys.argv) != 2:
 root = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1])
 ours = sorted(path.name for path in (root / "skills").iterdir())
-out.mkdir()
-shutil.copytree(root / "skills", out / "skills")
-shutil.copytree(root / ".claude-plugin", out / ".claude-plugin", ignore=shutil.ignore_patterns("marketplace.json"))
+shutil.copytree(root / "plugins/purejsimage", out)
 
 
 def grader(names):

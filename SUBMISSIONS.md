@@ -23,7 +23,7 @@ npx skills@1.12.2 add PureJsImage/skills -a codex -a claude-code
 | Skills | `image-processing-with-purejsimage`, `find-and-compare-pictures-with-purejsimage`, `extract-pictures-from-pdf-with-purejsimage` |
 | Category | Developer tools |
 | Publisher | [PureJsImage](https://github.com/PureJsImage) |
-| Source | [PureJsImage/skills](https://github.com/PureJsImage/skills) at repository root |
+| Source | [PureJsImage/skills](https://github.com/PureJsImage/skills) at repository root. For Claude, the folder `plugins/purejsimage` |
 | Homepage | [purejsimage.com](https://purejsimage.com/) |
 | Support | [GitHub issues](https://github.com/PureJsImage/skills/issues) |
 | Version and license | 0.2.0 · MIT |
@@ -69,9 +69,11 @@ From this repo, run the offline check with Python 3.10+ and, when installed, the
 ```sh
 python3 scripts/package.py
 for skill in skills/*; do skills-ref validate "$skill"; done
-claude plugin validate . --profile directory --strict
+claude plugin validate plugins/purejsimage --profile directory --strict
 vally lint ./skills --strict
 ```
+
+Edit the skills in `skills/`. Then run `python3 scripts/package.py --sync`, which copies them to `plugins/purejsimage`. That folder is the plugin for Claude. It holds only Markdown, the manifest, the license and the icon, because the Claude directory refuses scripts and other files.
 
 The script compares metadata, verifies local links and the file list, and prints SHA-256 checksums. It writes two archives in `dist/` with fixed timestamps. The portable archive has root `plugin.json`, the MIT license and the three skills. The Claude archive has the Claude manifest, icon, README, license and the three skills. Neither contains the marketplace catalog, evaluation code, data, screenshots or results.
 
@@ -108,7 +110,7 @@ copilot plugin list
 | Priority and destination | Maintainer action | Status for 0.2.0 |
 | --- | --- | --- |
 | 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | 0.1.0 is public. 0.2.0 awaits merge |
-| 2 · [Claude directory](https://claude.ai/directory/manage) | Use a paid account connected to GitHub with push access. Select the public repo root. Run the portal checks and review the description and icon. [Submission guide](https://claude.com/docs/plugins/submit) · [Checklist](https://claude.com/docs/plugins/pre-submission-checklist) | Awaiting owner |
+| 2 · [Claude directory](https://claude.ai/directory/manage) | Use a paid account connected to GitHub with push access. Select the repository `PureJsImage/skills` with the plugin path `plugins/purejsimage`. The portal refused the root at 9460ebc on December 24, 2026, because of the test and packaging files there. Run the portal checks and review the description and icon. [Submission guide](https://claude.com/docs/plugins/submit) · [Checklist](https://claude.com/docs/plugins/pre-submission-checklist) | Awaiting owner |
 | 3 · [ChatGPT and Codex](https://platform.openai.com/plugins) | Confirm [publisher verification and permissions](https://developers.openai.com/plugins/deploy/submission). Choose Skills only. Upload `purejsimage-claude-0.2.0.zip` using [Claude archive import](https://developers.openai.com/plugins/guides/submit-claude-plugin). Review converted metadata, test all three skills, both references and a code-only request, and disclose execution requirements. | Awaiting owner |
 | 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Try the installed skills in a live Copilot session and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Install and lint passed with 0.1.0. Repeat with 0.2.0. Live session pending |
 | 5 · [Cursor Marketplace](https://cursor.com/marketplace/publish) | Verify the root [Cursor manifest](.cursor-plugin/plugin.json) in Cursor with a fresh project and submit the GitHub source. | Needs client test |
