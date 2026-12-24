@@ -4,7 +4,11 @@ Version **0.2.0** has three skills in one plugin. Finding, comparing and PDF wor
 
 ## OpenAI submission
 
-Use the portable ZIP for [ChatGPT and Codex](https://platform.openai.com/plugins). The root [plugin.json](plugin.json) contains the listing, three starter prompts, eight review prompts and release notes. The display name is **PureJsImage** and the subtitle is **Process images and PDFs** in **Developer Tools**. The listing specifies no purchases and targets all available countries.
+**Public listing blocked as of December 24, 2026.** The portal declined a new skills-only submission for PureJsImage. OpenAI [limits public skills-only submissions to selected publishers](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq). A passing ZIP check and a verified identity do not establish eligibility.
+
+For distribution now, use the [direct Codex install](README.md#install-in-a-project) or the [GitHub marketplace](README.md#plugin-option). ChatGPT workspace admins can import the marketplace for their team. These options do not create a public directory listing.
+
+Keep the portable ZIP for a future eligible submission. The root [plugin.json](plugin.json) contains the listing, three starter prompts, eight review prompts and release notes. The display name is **PureJsImage** and the subtitle is **Process images and PDFs** in **Developer Tools**. The listing specifies no purchases and targets all available countries.
 
 Run these commands from a clean checkout with Python 3.10 or newer. The separate ZIP checker needs PyYAML and Pillow.
 
@@ -14,6 +18,8 @@ python3 scripts/validate-openai.py dist/purejsimage-portable-0.2.0.zip
 ```
 
 The checker compares the archive with this checkout and validates its listing, icon, skills and references. Save the printed SHA-256 with the commit used for the upload. The ZIP contains the license, icon and skill instructions. Users install the npm library separately.
+
+If [OpenAI Platform](https://platform.openai.com/plugins) accepts skills-only submissions for this publisher in the future, follow these steps.
 
 1. Select the verified individual identity for Aaron Decker. Upload the portable ZIP as a skills-only plugin.
 2. In **Metadata & Skills**, review the listing and check that all three skills and both references imported. Resolve any required findings. Try a photo conversion, a comparison and a PDF extraction with purejsimage 0.30.0 or newer.
@@ -130,7 +136,7 @@ copilot plugin list
 | --- | --- | --- |
 | 1 · [GitHub and skills.sh](https://skills.sh/docs/faq) | Verify the merged install. Real installer telemetry drives discovery. No form or test installs for ranking. | 0.2.0 is tagged. Verify the merged install |
 | 2 · [Claude directory](https://claude.ai/directory/manage) | Use a paid account connected to GitHub with push access. Select the repository `PureJsImage/skills` with the plugin path `plugins/purejsimage`. The portal refused the root at 9460ebc on December 24, 2026, because of the test and packaging files there. Run the portal checks and review the description and icon. [Submission guide](https://claude.com/docs/plugins/submit) · [Checklist](https://claude.com/docs/plugins/pre-submission-checklist) | Awaiting owner |
-| 3 · [ChatGPT and Codex](https://platform.openai.com/plugins) | Follow the [OpenAI submission steps](#openai-submission) with the portable ZIP. Check [publisher verification and permissions](https://developers.openai.com/plugins/deploy/submission). | Awaiting owner |
+| 3 · [OpenAI public directory](https://platform.openai.com/plugins) | Use the [GitHub marketplace](README.md#plugin-option) for direct installs. Revisit [public submission](#openai-submission) when eligible. | Blocked by publisher eligibility on December 24, 2026 |
 | 4 · [Awesome Copilot intake](https://github.com/github/awesome-copilot/issues/new?template=external-plugin.yml) | Try the installed skills in a live Copilot session and check [contribution rules](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-external-plugins), current lint requirements and existing listings. Fill the fields above and supply the immutable release SHA. Use the external plugin issue form. | Install and lint passed with 0.1.0. Repeat with 0.2.0. Live session pending |
 | 5 · [Cursor Marketplace](https://cursor.com/marketplace/publish) | Verify the root [Cursor manifest](.cursor-plugin/plugin.json) in Cursor with a fresh project and submit the GitHub source. | Needs client test |
 | 6 · [Skills Directory](https://www.skillsdirectory.com/submit) | Sign in with GitHub and submit the public URLs of the skills. | Awaiting owner |
