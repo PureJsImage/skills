@@ -27,7 +27,7 @@ console.log(sidecar.shape, sidecar.dtype)
 
 For a browser, pass a local File and offer the bytes as a download. Keep the sidecar when positions and units matter. Use `preview` only to visualize the region. Follow the installed `docs/inspect.md` for `dataset`, `at`, `channel` and paged datasets. Do not silently accept a suggested plane.
 
-Missing values differ from zero. Preserve precision, signedness and units. A height unit alone gives no lateral calibration. If pixel spacing is missing, report pixels and ask for spacing before converting to physical area. Explain any partial data or missing slices. Do not infer medical conclusions from pixel values.
+Missing values differ from zero. Preserve precision, signedness and units. A height unit alone gives no lateral calibration. A table of objects has `area` in pixels, and `physicalArea` with its unit in `columns` only when the file stores the pixel spacing. If it is missing, report pixels and ask for spacing before converting to physical area. Explain any partial data or missing slices. Do not infer medical conclusions from pixel values.
 
 ## Multiple channels or depths
 

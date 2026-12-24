@@ -9,7 +9,7 @@ Start with the user's input, required output and constraints. Keep the original 
 
 ## Choose the right call
 
-1. In a JavaScript project check the package manager and installed version, for example `npm ls purejsimage`. Read the applicable section in `node_modules/purejsimage/AGENTS.md` and its adjacent `docs/` when available. Use the installed public API. The examples here target 0.29.0 on Node.js 22+ and browsers.
+1. In a JavaScript project check the package manager and installed version, for example `npm ls purejsimage`. Read the applicable section in `node_modules/purejsimage/AGENTS.md` and its adjacent `docs/` when available. Use the installed public API. The examples here need 0.29.0 or newer, on Node.js 22+ or in a browser. Rows that need 0.30.0 say so.
 2. If missing, add the package only when the project permits it. For a one-off task use a temporary project or an available local tool. Never silently change a project's dependencies or upgrade a pinned version. If the environment cannot run Node, provide browser or Node code and say which checks remain.
 3. Use local inputs. Do not upload images or include private metadata in logs. For an unfamiliar file inspect the header before decoding. Check `status`, `image`, `datasetCount` and `datasets[].operations`. An open header alone does not prove every pixel decodes.
 
@@ -18,11 +18,11 @@ Start with the user's input, required output and constraints. Keep the original 
 | Identify a file, read dimensions or check orientation | `inspect(input)` from `purejsimage`. Use display dimensions for upright photos. |
 | Resize, convert, fit an upload limit or handle a browser File | `convert` from `purejsimage`. See [photos and uploads](references/photos.md). |
 | Preview a stack, extract original values or measure an area | [Scientific samples](references/samples.md). Confirm axes, units and calibration. |
-| Find copies of a picture, or group pictures that belong together | `findCopies(folder, { of })`. Before you say that a picture is nowhere, check `truncated`, `failed` and `unchecked`. Read `docs/find-copies.md`. Needs 0.30.0. |
-| Find one picture in another, or list what changed | `locate` and `compare`. Read `docs/locate.md`. Needs 0.30.0. |
+| Find copies of a picture, or group pictures that belong together | `findCopies(folder, { of: picture })`, or `findCopies(folder)` for groups. Before you say that a picture is nowhere, check `truncated`, `failed` and `unchecked`. Read `docs/find-copies.md`. Needs 0.30.0. |
+| Find one picture in another, or list what changed | `locate`, or `openImage(after).compare({ with: before, align: 'auto' })`. Read `docs/locate.md`. Needs 0.30.0. |
 | Look at a large picture | `openView`. Read `docs/view.md`. Needs 0.30.0. |
-| Look at a PDF page or read its words | `npx purejsimage view paper.pdf --page 3`, `npx purejsimage text paper.pdf --page 3`. In code `openPdfPages` from `purejsimage/pdf-pages`. Needs 0.30.0. |
-| Take figures or scans out of a PDF | `convert` with `page` or `dataset`. Read `docs/convert.md`. Needs 0.30.0. |
+| Look at a PDF page or read its words | `npx purejsimage view paper.pdf --page 3`, `npx purejsimage text paper.pdf --page 3 --json`. Read `docs/pdf-pages.md`. In code `openPdfPages` from `purejsimage/pdf-pages`. Needs 0.30.0. |
+| Take figures or scans out of a PDF | `convert` with `dataset` for a figure or `page` for a scan. `inspect` lists them. Read `docs/convert.md`. Needs 0.30.0. |
 | Count, outline or filter objects | `openImage` from `purejsimage`. Check the installed `docs/blocks.md` for the operation and inspect an overlay before trusting a count. |
 
 When bundling a file picker, import from the public package and bundle for the browser. For example, with an existing esbuild installation run `./node_modules/.bin/esbuild app.js --bundle --platform=browser --outfile=bundle.js`. Load the bundle locally and process the selected File. No server or URL is required.

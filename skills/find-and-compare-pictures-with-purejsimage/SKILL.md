@@ -5,4 +5,12 @@ description: Find copies of a picture in a folder or PDF, find where a crop come
 
 # Find and compare pictures
 
-Run `npm ls purejsimage`. From 0.30.0 on, read `node_modules/purejsimage/docs/find-copies.md` for copies and `docs/locate.md` for a crop or for changes. Use those calls before you write a matcher or a pixel diff. Group a folder once and search again only for single crops, not file by file. Look at the contact sheet, and report `failed`, `truncated`, `unchecked` and `notes` with the answer. A file without a match can still have a copy.
+Run `npm ls purejsimage`. This work needs 0.30.0. With an older version, say so before you choose another tool.
+
+Read `node_modules/purejsimage/docs/find-copies.md` for copies in a folder or in PDF files, and `docs/locate.md` for a crop or for changes. Use those calls before you write a matcher or a pixel diff.
+
+- Group a folder once and search again only for single crops, not file by file.
+- Compare scans that do not line up with `--align auto`.
+- Ask for the contact sheet with `--sheet NEW.png` and look at it.
+- Report `failed`, `truncated`, `unchecked` and `notes` with the answer. Name files with their folders. A file without a match can still have a copy.
+- A crop of a repeated part, such as one of many equal windows, fits several places. The answer can name just one of them, so look at the whole picture.
