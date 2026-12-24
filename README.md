@@ -18,7 +18,13 @@ From your project root, choose the skills and your coding agent in the installer
 npx skills@1.12.2 add PureJsImage/skills
 ```
 
-For both Codex and Claude Code, append `-a codex -a claude-code`. For every project on this computer, add `-g`. To install manually, copy the folders in `skills/` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep the references of a skill in its folder.
+To install all three skills directly from GitHub for Codex in this project, run
+
+```sh
+npx skills@1.12.2 add PureJsImage/skills -a codex --skill '*' -y
+```
+
+To choose both Codex and Claude Code in the first command, append `-a codex -a claude-code`. For every project on this computer, add `-g`. To install manually, copy the folders in `skills/` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep the references of a skill in its folder.
 
 The skills are Markdown. To run the examples you also need Node.js 22 or newer and the library.
 
@@ -45,14 +51,27 @@ Try the [upload compressor](https://purejsimage.com/compress-image-before-upload
 
 ## Plugin option
 
-Choose either the standalone skills or the plugin to avoid duplicate instructions. The plugin holds all three skills. In Claude Code, add the GitHub marketplace and install the plugin.
+Choose either the standalone skills or the plugin to avoid duplicate instructions. The plugin holds all three skills. You can install it from the repository's marketplace without a public directory listing.
+
+In the Codex CLI, add the marketplace and install the plugin.
+
+```sh
+codex plugin marketplace add PureJsImage/skills
+codex plugin add purejsimage@purejsimage-skills
+```
+
+In Claude Code, use the following commands.
 
 ```text
 /plugin marketplace add PureJsImage/skills
 /plugin install purejsimage@purejsimage-skills
 ```
 
-A plugin command starts with the name of the plugin, for example `/purejsimage:image-processing-with-purejsimage`. These files also include portable and Cursor plugin manifests. See the [installation checks and submission guide](https://github.com/PureJsImage/skills/blob/main/SUBMISSIONS.md).
+In Claude Code, a plugin command starts with the name of the plugin, for example `/purejsimage:image-processing-with-purejsimage`.
+
+ChatGPT workspace admins can [import the marketplace from GitHub](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github). Use `https://github.com/PureJsImage/skills` as the source and leave Path blank. The catalog at the repository root points to the plugin folder.
+
+The repository also includes portable and Cursor plugin manifests. See the [installation checks and submission guide](https://github.com/PureJsImage/skills/blob/main/SUBMISSIONS.md).
 
 ## Update or remove
 
