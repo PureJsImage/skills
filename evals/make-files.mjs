@@ -1,5 +1,5 @@
 // Make the small files that triggers.json and cases.json name. Credits are in files/SOURCES.md.
-// Read sharp and four sample photos from a library checkout. Text needs the DejaVu fonts.
+// Read sharp and five sample pictures from a library checkout of 0.30.0 or newer. Text needs the DejaVu fonts.
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
